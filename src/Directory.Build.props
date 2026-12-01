@@ -5,7 +5,7 @@
     <PackageTags>sdk;api;http;library</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <Copyright>Copyright 2026 Straddle API</Copyright>
-    <PackageProjectUrl>https://www.github.com/straddle-build/straddle-dotnet</PackageProjectUrl>
+    <PackageProjectUrl>https://straddle.com</PackageProjectUrl>
     <RepositoryUrl>https://www.github.com/straddle-build/straddle-dotnet</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
 
