@@ -128,7 +128,7 @@ sealed class AccountPaymentTypeSettingsChargesConverter
             {
                 AccountPaymentTypeSettingsCharges.Active => "active",
                 AccountPaymentTypeSettingsCharges.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -176,7 +176,7 @@ sealed class AccountPaymentTypeSettingsPayoutsConverter
             {
                 AccountPaymentTypeSettingsPayouts.Active => "active",
                 AccountPaymentTypeSettingsPayouts.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

@@ -286,6 +286,9 @@ public record class CustomerListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -304,6 +307,9 @@ public record class CustomerListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -322,6 +328,9 @@ public record class CustomerListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get
@@ -464,7 +473,7 @@ sealed class SortByConverter : JsonConverter<SortBy>
             {
                 SortBy.Name => "name",
                 SortBy.CreatedAt => "created_at",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

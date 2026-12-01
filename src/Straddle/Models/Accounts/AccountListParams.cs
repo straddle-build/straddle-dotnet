@@ -190,6 +190,9 @@ public record class AccountListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -208,6 +211,9 @@ public record class AccountListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -354,7 +360,7 @@ sealed class SortOrderConverter : JsonConverter<SortOrder>
             {
                 SortOrder.Asc => "asc",
                 SortOrder.Desc => "desc",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -406,7 +412,7 @@ sealed class StatusConverter : JsonConverter<Status>
                 Status.Active => "active",
                 Status.Rejected => "rejected",
                 Status.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -450,7 +456,7 @@ sealed class TypeConverter : JsonConverter<global::Straddle.Models.Accounts.Type
             value switch
             {
                 global::Straddle.Models.Accounts.Type.Business => "business",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

@@ -19,7 +19,7 @@ public sealed class FundingEventService : IFundingEventService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IFundingEventService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -27,7 +27,7 @@ public sealed class FundingEventService : IFundingEventService
         return new FundingEventService(this._client.WithOptions(modifier));
     }
 
-    public FundingEventService(IStraddleClient client)
+    public FundingEventService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -112,7 +112,7 @@ public sealed class FundingEventService : IFundingEventService
 /// <inheritdoc/>
 public sealed class FundingEventServiceWithRawResponse : IFundingEventServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IFundingEventServiceWithRawResponse WithOptions(
@@ -122,7 +122,7 @@ public sealed class FundingEventServiceWithRawResponse : IFundingEventServiceWit
         return new FundingEventServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public FundingEventServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public FundingEventServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -135,7 +135,7 @@ public sealed class FundingEventServiceWithRawResponse : IFundingEventServiceWit
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<FundingEventRetrieveParams> request = new()
@@ -210,7 +210,7 @@ public sealed class FundingEventServiceWithRawResponse : IFundingEventServiceWit
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<FundingEventListPaymentsParams> request = new()

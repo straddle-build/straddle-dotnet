@@ -46,7 +46,7 @@ sealed class SimulatedCustomerOutcomeConverter : JsonConverter<SimulatedCustomer
                 SimulatedCustomerOutcome.Verified => "verified",
                 SimulatedCustomerOutcome.Rejected => "rejected",
                 SimulatedCustomerOutcome.Review => "review",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

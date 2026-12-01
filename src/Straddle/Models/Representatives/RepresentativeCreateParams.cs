@@ -158,6 +158,9 @@ public record class RepresentativeCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -176,6 +179,9 @@ public record class RepresentativeCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -194,6 +200,9 @@ public record class RepresentativeCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get

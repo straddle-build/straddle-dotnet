@@ -32,7 +32,9 @@ public interface ICustomerService
     IReviewService Review { get; }
 
     /// <summary>
-    /// Creates a customer and starts identity, fraud, and risk assessments.
+    /// Creates a customer record and starts identity, fraud, and risk assessments.
+    /// Returns the created customer with its status, profile details, compliance profile,
+    /// and configuration.
     /// </summary>
     Task<CustomerResponse> Create(
         CustomerCreateParams parameters,
@@ -40,7 +42,8 @@ public interface ICustomerService
     );
 
     /// <summary>
-    /// Returns a customer by `id`.
+    /// Returns a customer by its unique `id`. Includes the customer's profile,
+    /// verification status, compliance profile, and metadata.
     /// </summary>
     Task<CustomerResponse> Retrieve(
         CustomerRetrieveParams parameters,
@@ -55,7 +58,8 @@ public interface ICustomerService
     );
 
     /// <summary>
-    /// Updates an existing customer's profile, status, and metadata.
+    /// Updates an existing customer's profile, status, compliance profile, and metadata.
+    /// Returns the updated customer record.
     /// </summary>
     Task<CustomerResponse> Update(
         CustomerUpdateParams parameters,

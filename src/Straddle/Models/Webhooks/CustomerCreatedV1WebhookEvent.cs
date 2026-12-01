@@ -406,7 +406,7 @@ sealed class CustomerCreatedV1WebhookEventDataStatusConverter
                 CustomerCreatedV1WebhookEventDataStatus.Verified => "verified",
                 CustomerCreatedV1WebhookEventDataStatus.Inactive => "inactive",
                 CustomerCreatedV1WebhookEventDataStatus.Rejected => "rejected",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

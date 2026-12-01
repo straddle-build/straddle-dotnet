@@ -43,7 +43,7 @@ sealed class AccountSortOrderConverter : JsonConverter<AccountSortOrder>
             {
                 AccountSortOrder.Asc => "asc",
                 AccountSortOrder.Desc => "desc",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

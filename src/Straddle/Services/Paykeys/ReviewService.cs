@@ -20,7 +20,7 @@ public sealed class ReviewService : IReviewService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IReviewService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -28,7 +28,7 @@ public sealed class ReviewService : IReviewService
         return new ReviewService(this._client.WithOptions(modifier));
     }
 
-    public ReviewService(IStraddleClient client)
+    public ReviewService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -85,7 +85,7 @@ public sealed class ReviewService : IReviewService
 /// <inheritdoc/>
 public sealed class ReviewServiceWithRawResponse : IReviewServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IReviewServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -93,7 +93,7 @@ public sealed class ReviewServiceWithRawResponse : IReviewServiceWithRawResponse
         return new ReviewServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public ReviewServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public ReviewServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -106,7 +106,7 @@ public sealed class ReviewServiceWithRawResponse : IReviewServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ReviewListParams> request = new()
@@ -151,12 +151,12 @@ public sealed class ReviewServiceWithRawResponse : IReviewServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ReviewSetVerificationDecisionParams> request = new()
         {
-            Method = StraddleClientWithRawResponse.PatchMethod,
+            Method = StraddleApiClientWithRawResponse.PatchMethod,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);

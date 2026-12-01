@@ -339,7 +339,7 @@ sealed class PlatformCreatedV1WebhookEventDataStatusConverter
                 PlatformCreatedV1WebhookEventDataStatus.Active => "active",
                 PlatformCreatedV1WebhookEventDataStatus.Rejected => "rejected",
                 PlatformCreatedV1WebhookEventDataStatus.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -526,7 +526,7 @@ sealed class PlatformCreatedV1WebhookEventDataStatusDetailReasonConverter
                     "failed_verification",
                 PlatformCreatedV1WebhookEventDataStatusDetailReason.Disabled => "disabled",
                 PlatformCreatedV1WebhookEventDataStatusDetailReason.Terminated => "terminated",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -571,7 +571,7 @@ sealed class PlatformCreatedV1WebhookEventDataStatusDetailSourceConverter
             value switch
             {
                 PlatformCreatedV1WebhookEventDataStatusDetailSource.Watchtower => "watchtower",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

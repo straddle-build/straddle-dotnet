@@ -19,7 +19,7 @@ public sealed class ChargeService : IChargeService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IChargeService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -27,7 +27,7 @@ public sealed class ChargeService : IChargeService
         return new ChargeService(this._client.WithOptions(modifier));
     }
 
-    public ChargeService(IStraddleClient client)
+    public ChargeService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -262,7 +262,7 @@ public sealed class ChargeService : IChargeService
 /// <inheritdoc/>
 public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IChargeServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -270,7 +270,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
         return new ChargeServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public ChargeServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public ChargeServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -311,7 +311,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeRetrieveParams> request = new()
@@ -356,7 +356,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeUpdateParams> request = new()
@@ -399,7 +399,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeCancelParams> request = new()
@@ -444,7 +444,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeHoldParams> request = new()
@@ -489,7 +489,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeListUnmaskedParams> request = new()
@@ -534,7 +534,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeRefundParams> request = new()
@@ -579,7 +579,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeReleaseParams> request = new()
@@ -624,7 +624,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeResubmitParams> request = new()
@@ -669,7 +669,7 @@ public sealed class ChargeServiceWithRawResponse : IChargeServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<ChargeUploadAuthorizationProofParams> request = new()

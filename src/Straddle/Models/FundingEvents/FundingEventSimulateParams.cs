@@ -67,6 +67,9 @@ public record class FundingEventSimulateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -85,6 +88,9 @@ public record class FundingEventSimulateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -103,6 +109,9 @@ public record class FundingEventSimulateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -121,6 +130,9 @@ public record class FundingEventSimulateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get
@@ -289,7 +301,7 @@ sealed class FundingEventJobTypeConverter : JsonConverter<FundingEventJobType>
             {
                 FundingEventJobType.Charges => "charges",
                 FundingEventJobType.Payouts => "payouts",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

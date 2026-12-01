@@ -100,10 +100,12 @@ public abstract record class ParamsBase
                 }
                 break;
             case JsonValueKind.Array:
-                collection.Add(
-                    key,
-                    string.Join(
-                        ",",
+                // Each element is URL-encoded on its own and the encoded elements are joined with a
+                // literal `,`, so an element holding a comma stays one element on the server.
+                // `QueryString` recognizes the joined value and sends it without encoding it again.
+                var encodedItems = string.Join(
+                    ",",
+                    Enumerable.Select(
                         Enumerable.Select(
                             element.EnumerateArray(),
                             x =>
@@ -120,9 +122,15 @@ public abstract record class ParamsBase
                                     JsonValueKind.String => x.GetString(),
                                     _ => x.ToString(),
                                 }
-                        )
+                        ),
+                        item => HttpUtility.UrlEncode(item)
                     )
                 );
+                collection.Add(key, encodedItems);
+                if (collection is EncodedQueryCollection encoded)
+                {
+                    encoded.MarkEncoded(key, encodedItems);
+                }
                 break;
         }
     }
@@ -180,9 +188,40 @@ public abstract record class ParamsBase
         }
     }
 
+    // The query collection `QueryString` builds, plus the values an array fragment has already
+    // URL-encoded element by element, each recorded under its key. A mark by value alone would also
+    // skip encoding a different parameter whose raw value happens to read the same.
+    sealed class EncodedQueryCollection : NameValueCollection
+    {
+        // Case-insensitive like the collection's own keys, which merge `Tags` into `tags`.
+        readonly Dictionary<string, HashSet<string>> _encoded = new(
+            StringComparer.OrdinalIgnoreCase
+        );
+
+        /// <summary>
+        /// Records that <paramref name="value"/>, added under <paramref name="key"/>, is already
+        /// URL-encoded.
+        /// </summary>
+        internal void MarkEncoded(string key, string value)
+        {
+            if (!_encoded.TryGetValue(key, out var values))
+            {
+                values = new HashSet<string>(StringComparer.Ordinal);
+                _encoded[key] = values;
+            }
+            values.Add(value);
+        }
+
+        /// <summary>
+        /// Whether <paramref name="value"/> under <paramref name="key"/> was recorded as encoded.
+        /// </summary>
+        internal bool IsEncoded(string? key, string value) =>
+            key != null && _encoded.TryGetValue(key, out var values) && values.Contains(value);
+    }
+
     internal string QueryString(ClientOptions options)
     {
-        NameValueCollection collection = new();
+        EncodedQueryCollection collection = new();
         foreach (var item in this.RawQueryData)
         {
             ParamsBase.AddQueryElementToCollection(collection, item.Key, item.Value);
@@ -200,7 +239,7 @@ public abstract record class ParamsBase
                 first = false;
                 sb.Append(HttpUtility.UrlEncode(key));
                 sb.Append('=');
-                sb.Append(HttpUtility.UrlEncode(value));
+                sb.Append(collection.IsEncoded(key, value) ? value : HttpUtility.UrlEncode(value));
             }
         }
         return sb.ToString();
@@ -220,17 +259,21 @@ public abstract record class ParamsBase
             request.Headers.Add(header.Key, header.Value);
         }
 
-        if (options.Bearer != null)
+        if (options.Bearer != null && !request.Headers.Contains("Authorization"))
         {
             request.Headers.Add("Authorization", string.Format("Bearer {0}", options.Bearer));
         }
+        // Invariant culture: a de-DE process would otherwise send `60,5`, which is not an HTTP number.
         request.Headers.Add(
             "X-Scalar-Timeout",
-            (options.Timeout ?? ClientOptions.DefaultTimeout).TotalSeconds.ToString()
+            (options.Timeout ?? ClientOptions.DefaultTimeout).TotalSeconds.ToString(
+                global::System.Globalization.CultureInfo.InvariantCulture
+            )
         );
     }
 
-    static string GetUserAgent() => $"{typeof(StraddleClient).Name}/C# {GetPackageVersion()}";
+    // The SDK's name, fixed at generation time rather than read from the client's type name.
+    static string GetUserAgent() => $"StraddleApi/C# {GetPackageVersion()}";
 
     static string GetPackageVersion() =>
         Assembly

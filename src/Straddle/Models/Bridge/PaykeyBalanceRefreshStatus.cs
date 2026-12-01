@@ -43,7 +43,7 @@ sealed class PaykeyBalanceRefreshStatusConverter : JsonConverter<PaykeyBalanceRe
                 PaykeyBalanceRefreshStatus.Pending => "pending",
                 PaykeyBalanceRefreshStatus.Completed => "completed",
                 PaykeyBalanceRefreshStatus.Failed => "failed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

@@ -328,7 +328,7 @@ sealed class UnmaskedRepresentativeStatusConverter : JsonConverter<UnmaskedRepre
                 UnmaskedRepresentativeStatus.Active => "active",
                 UnmaskedRepresentativeStatus.Rejected => "rejected",
                 UnmaskedRepresentativeStatus.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

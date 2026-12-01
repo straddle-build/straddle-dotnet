@@ -19,7 +19,7 @@ public sealed class RepresentativeService : IRepresentativeService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IRepresentativeService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -27,7 +27,7 @@ public sealed class RepresentativeService : IRepresentativeService
         return new RepresentativeService(this._client.WithOptions(modifier));
     }
 
-    public RepresentativeService(IStraddleClient client)
+    public RepresentativeService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -152,7 +152,7 @@ public sealed class RepresentativeService : IRepresentativeService
 /// <inheritdoc/>
 public sealed class RepresentativeServiceWithRawResponse : IRepresentativeServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IRepresentativeServiceWithRawResponse WithOptions(
@@ -162,7 +162,7 @@ public sealed class RepresentativeServiceWithRawResponse : IRepresentativeServic
         return new RepresentativeServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public RepresentativeServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public RepresentativeServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -203,7 +203,9 @@ public sealed class RepresentativeServiceWithRawResponse : IRepresentativeServic
     {
         if (parameters.RepresentativeID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.RepresentativeID' cannot be null");
+            throw new StraddleApiInvalidDataException(
+                "'parameters.RepresentativeID' cannot be null"
+            );
         }
 
         HttpRequest<RepresentativeRetrieveParams> request = new()
@@ -254,7 +256,9 @@ public sealed class RepresentativeServiceWithRawResponse : IRepresentativeServic
     {
         if (parameters.RepresentativeID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.RepresentativeID' cannot be null");
+            throw new StraddleApiInvalidDataException(
+                "'parameters.RepresentativeID' cannot be null"
+            );
         }
 
         HttpRequest<RepresentativeUpdateParams> request = new()
@@ -333,7 +337,9 @@ public sealed class RepresentativeServiceWithRawResponse : IRepresentativeServic
     {
         if (parameters.RepresentativeID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.RepresentativeID' cannot be null");
+            throw new StraddleApiInvalidDataException(
+                "'parameters.RepresentativeID' cannot be null"
+            );
         }
 
         HttpRequest<RepresentativeListUnmaskedParams> request = new()

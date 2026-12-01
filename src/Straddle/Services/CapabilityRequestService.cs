@@ -19,7 +19,7 @@ public sealed class CapabilityRequestService : ICapabilityRequestService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public ICapabilityRequestService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -27,7 +27,7 @@ public sealed class CapabilityRequestService : ICapabilityRequestService
         return new CapabilityRequestService(this._client.WithOptions(modifier));
     }
 
-    public CapabilityRequestService(IStraddleClient client)
+    public CapabilityRequestService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -89,7 +89,7 @@ public sealed class CapabilityRequestService : ICapabilityRequestService
 public sealed class CapabilityRequestServiceWithRawResponse
     : ICapabilityRequestServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public ICapabilityRequestServiceWithRawResponse WithOptions(
@@ -99,7 +99,7 @@ public sealed class CapabilityRequestServiceWithRawResponse
         return new CapabilityRequestServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public CapabilityRequestServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public CapabilityRequestServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -112,7 +112,7 @@ public sealed class CapabilityRequestServiceWithRawResponse
     {
         if (parameters.AccountID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.AccountID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.AccountID' cannot be null");
         }
 
         HttpRequest<CapabilityRequestCreateParams> request = new()
@@ -157,7 +157,7 @@ public sealed class CapabilityRequestServiceWithRawResponse
     {
         if (parameters.AccountID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.AccountID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.AccountID' cannot be null");
         }
 
         HttpRequest<CapabilityRequestListParams> request = new()

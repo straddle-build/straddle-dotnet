@@ -39,7 +39,8 @@ public interface IPayoutService
     );
 
     /// <summary>
-    /// Returns a payout by its unique identifier.
+    /// Returns a payout by its unique `id`. Includes payment amount, status history,
+    /// customer and paykey details, funding IDs, and trace IDs.
     /// </summary>
     Task<PayoutResponse> Retrieve(
         PayoutRetrieveParams parameters,
@@ -101,7 +102,8 @@ public interface IPayoutService
     );
 
     /// <summary>
-    /// Return a payout with its sensitive fields unmasked.
+    /// Returns a payout by `id` with sensitive fields unmasked, including the full
+    /// `paykey` value. Includes payment status history, funding IDs, and trace IDs.
     /// </summary>
     Task<UnmaskedPayoutResponse> ListUnmasked(
         PayoutListUnmaskedParams parameters,

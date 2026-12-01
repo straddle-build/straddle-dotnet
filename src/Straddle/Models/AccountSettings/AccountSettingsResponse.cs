@@ -12,12 +12,12 @@ namespace Straddle.Models.AccountSettings;
 [JsonConverter(typeof(JsonModelConverter<AccountSettingsResponse, AccountSettingsResponseFromRaw>))]
 public sealed record class AccountSettingsResponse : JsonModel
 {
-    public required AccountSettingsAccountSettings Data
+    public required AccountSettingAccountSettings Data
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<AccountSettingsAccountSettings>("data");
+            return this._rawData.GetNotNullClass<AccountSettingAccountSettings>("data");
         }
         init { this._rawData.Set("data", value); }
     }
@@ -152,7 +152,7 @@ sealed class ResponseTypeConverter
                 global::Straddle.Models.AccountSettings.ResponseType.Array => "array",
                 global::Straddle.Models.AccountSettings.ResponseType.Error => "error",
                 global::Straddle.Models.AccountSettings.ResponseType.None => "none",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

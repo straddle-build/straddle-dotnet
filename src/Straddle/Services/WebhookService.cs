@@ -14,7 +14,7 @@ public sealed class WebhookService : IWebhookService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IWebhookService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -22,7 +22,7 @@ public sealed class WebhookService : IWebhookService
         return new WebhookService(this._client.WithOptions(modifier));
     }
 
-    public WebhookService(IStraddleClient client)
+    public WebhookService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -33,7 +33,7 @@ public sealed class WebhookService : IWebhookService
 /// <inheritdoc/>
 public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IWebhookServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -41,7 +41,7 @@ public sealed class WebhookServiceWithRawResponse : IWebhookServiceWithRawRespon
         return new WebhookServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public WebhookServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public WebhookServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }

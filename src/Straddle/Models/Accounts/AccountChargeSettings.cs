@@ -192,7 +192,7 @@ sealed class FundingTimeConverter : JsonConverter<FundingTime>
                 FundingTime.ThreeDay => "three_day",
                 FundingTime.FourDay => "four_day",
                 FundingTime.FiveDay => "five_day",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

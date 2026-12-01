@@ -18,7 +18,7 @@ public sealed class PaymentService : IPaymentService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IPaymentService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -26,7 +26,7 @@ public sealed class PaymentService : IPaymentService
         return new PaymentService(this._client.WithOptions(modifier));
     }
 
-    public PaymentService(IStraddleClient client)
+    public PaymentService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -49,7 +49,7 @@ public sealed class PaymentService : IPaymentService
 /// <inheritdoc/>
 public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IPaymentServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -57,7 +57,7 @@ public sealed class PaymentServiceWithRawResponse : IPaymentServiceWithRawRespon
         return new PaymentServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public PaymentServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public PaymentServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }

@@ -648,7 +648,7 @@ sealed class FundingEventCreatedV1WebhookEventDataStatusHistoryReasonConverter
                     "payout_refused",
                 FundingEventCreatedV1WebhookEventDataStatusHistoryReason.Validating => "validating",
                 FundingEventCreatedV1WebhookEventDataStatusHistoryReason.AutoHold => "auto_hold",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -711,7 +711,7 @@ sealed class FundingEventCreatedV1WebhookEventDataStatusHistoryStatusConverter
                 FundingEventCreatedV1WebhookEventDataStatusHistoryStatus.Pending => "pending",
                 FundingEventCreatedV1WebhookEventDataStatusHistoryStatus.Paid => "paid",
                 FundingEventCreatedV1WebhookEventDataStatusHistoryStatus.Reversed => "reversed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -777,7 +777,7 @@ sealed class FundingEventCreatedV1WebhookEventDataStatusConverter
                 FundingEventCreatedV1WebhookEventDataStatus.Pending => "pending",
                 FundingEventCreatedV1WebhookEventDataStatus.Paid => "paid",
                 FundingEventCreatedV1WebhookEventDataStatus.Reversed => "reversed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -1041,7 +1041,7 @@ sealed class FundingEventCreatedV1WebhookEventDataStatusDetailsReasonConverter
                     "payout_refused",
                 FundingEventCreatedV1WebhookEventDataStatusDetailsReason.Validating => "validating",
                 FundingEventCreatedV1WebhookEventDataStatusDetailsReason.AutoHold => "auto_hold",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

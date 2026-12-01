@@ -43,7 +43,7 @@ sealed class VerificationDecisionConverter : JsonConverter<VerificationDecision>
                 VerificationDecision.Accept => "accept",
                 VerificationDecision.Reject => "reject",
                 VerificationDecision.Review => "review",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

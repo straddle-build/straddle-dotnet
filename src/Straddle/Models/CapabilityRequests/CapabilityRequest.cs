@@ -237,7 +237,7 @@ sealed class CapabilityRequestCategoryConverter : JsonConverter<CapabilityReques
                 CapabilityRequestCategory.PaymentType => "payment_type",
                 CapabilityRequestCategory.CustomerType => "customer_type",
                 CapabilityRequestCategory.ConsentType => "consent_type",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -296,7 +296,7 @@ sealed class CapabilityRequestStatusConverter : JsonConverter<CapabilityRequestS
                 CapabilityRequestStatus.Rejected => "rejected",
                 CapabilityRequestStatus.Approved => "approved",
                 CapabilityRequestStatus.Reviewing => "reviewing",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -355,7 +355,7 @@ sealed class CapabilityRequestTypeConverter : JsonConverter<CapabilityRequestTyp
                 CapabilityRequestType.Businesses => "businesses",
                 CapabilityRequestType.SignedAgreement => "signed_agreement",
                 CapabilityRequestType.Internet => "internet",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

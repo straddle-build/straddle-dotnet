@@ -638,7 +638,7 @@ sealed class PayoutCreatedV1WebhookEventDataConsentTypeConverter
             {
                 PayoutCreatedV1WebhookEventDataConsentType.Internet => "internet",
                 PayoutCreatedV1WebhookEventDataConsentType.Signed => "signed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -701,7 +701,7 @@ sealed class PayoutCreatedV1WebhookEventDataStatusConverter
                 PayoutCreatedV1WebhookEventDataStatus.Pending => "pending",
                 PayoutCreatedV1WebhookEventDataStatus.Paid => "paid",
                 PayoutCreatedV1WebhookEventDataStatus.Reversed => "reversed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -950,7 +950,7 @@ sealed class PayoutCreatedV1WebhookEventDataStatusDetailsReasonConverter
                     "payout_refused",
                 PayoutCreatedV1WebhookEventDataStatusDetailsReason.Validating => "validating",
                 PayoutCreatedV1WebhookEventDataStatusDetailsReason.AutoHold => "auto_hold",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -1212,7 +1212,7 @@ sealed class PayoutCreatedV1WebhookEventDataStatusHistoryReasonConverter
                     "payout_refused",
                 PayoutCreatedV1WebhookEventDataStatusHistoryReason.Validating => "validating",
                 PayoutCreatedV1WebhookEventDataStatusHistoryReason.AutoHold => "auto_hold",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -1275,7 +1275,7 @@ sealed class PayoutCreatedV1WebhookEventDataStatusHistoryStatusConverter
                 PayoutCreatedV1WebhookEventDataStatusHistoryStatus.Pending => "pending",
                 PayoutCreatedV1WebhookEventDataStatusHistoryStatus.Paid => "paid",
                 PayoutCreatedV1WebhookEventDataStatusHistoryStatus.Reversed => "reversed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -1555,7 +1555,7 @@ sealed class PayoutCreatedV1WebhookEventDataPaymentRailConverter
             value switch
             {
                 PayoutCreatedV1WebhookEventDataPaymentRail.Ach => "ach",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

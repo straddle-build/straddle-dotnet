@@ -17,11 +17,11 @@ sealed class WrappedJsonSerializer
         {
             deserialized =
                 JsonSerializer.Deserialize<T>(element, ModelBase.SerializerOptions)
-                ?? throw new StraddleInvalidDataException($"'{name}' cannot be null");
+                ?? throw new StraddleApiInvalidDataException($"'{name}' cannot be null");
         }
         catch (JsonException e)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 $"'{name}' must be of type {typeof(T).FullName}",
                 e
             );
@@ -37,11 +37,11 @@ sealed class WrappedJsonSerializer
         {
             deserialized =
                 JsonSerializer.Deserialize<T?>(element, ModelBase.SerializerOptions)
-                ?? throw new StraddleInvalidDataException($"'{name}' cannot be null");
+                ?? throw new StraddleApiInvalidDataException($"'{name}' cannot be null");
         }
         catch (JsonException e)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 $"'{name}' must be of type {typeof(T).FullName}",
                 e
             );
@@ -59,7 +59,7 @@ sealed class WrappedJsonSerializer
         }
         catch (JsonException e)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 $"'{name}' must be of type {typeof(T).FullName}",
                 e
             );
@@ -77,7 +77,7 @@ sealed class WrappedJsonSerializer
         }
         catch (JsonException e)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 $"'{name}' must be of type {typeof(T).FullName}",
                 e
             );

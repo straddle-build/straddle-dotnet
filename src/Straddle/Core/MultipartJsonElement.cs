@@ -272,7 +272,7 @@ public static class MultipartJsonSerializer
                         && multipartElement.BinaryContents.TryGetValue(guid, out var binaryContent)
                     )
                     {
-                        content = new StreamContent(binaryContent.Stream);
+                        content = new StreamContent(binaryContent.AttemptStream());
                         content.Headers.ContentType = binaryContent.ContentType;
                         fileName = binaryContent.FileName;
                     }
@@ -321,7 +321,9 @@ public static class MultipartJsonSerializer
                                     )
                                 )
                                 {
-                                    var itemContent = new StreamContent(itemBinaryContent.Stream);
+                                    var itemContent = new StreamContent(
+                                        itemBinaryContent.AttemptStream()
+                                    );
                                     itemContent.Headers.ContentType = itemBinaryContent.ContentType;
                                     var itemFileName = itemBinaryContent.FileName;
                                     if (name == "")

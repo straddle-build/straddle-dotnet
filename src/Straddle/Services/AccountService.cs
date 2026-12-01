@@ -19,7 +19,7 @@ public sealed class AccountService : IAccountService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IAccountService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -27,7 +27,7 @@ public sealed class AccountService : IAccountService
         return new AccountService(this._client.WithOptions(modifier));
     }
 
-    public AccountService(IStraddleClient client)
+    public AccountService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -160,7 +160,7 @@ public sealed class AccountService : IAccountService
 /// <inheritdoc/>
 public sealed class AccountServiceWithRawResponse : IAccountServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IAccountServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -168,7 +168,7 @@ public sealed class AccountServiceWithRawResponse : IAccountServiceWithRawRespon
         return new AccountServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public AccountServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public AccountServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -209,7 +209,7 @@ public sealed class AccountServiceWithRawResponse : IAccountServiceWithRawRespon
     {
         if (parameters.AccountID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.AccountID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.AccountID' cannot be null");
         }
 
         HttpRequest<AccountRetrieveParams> request = new()
@@ -254,7 +254,7 @@ public sealed class AccountServiceWithRawResponse : IAccountServiceWithRawRespon
     {
         if (parameters.AccountID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.AccountID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.AccountID' cannot be null");
         }
 
         HttpRequest<AccountUpdateParams> request = new()
@@ -327,7 +327,7 @@ public sealed class AccountServiceWithRawResponse : IAccountServiceWithRawRespon
     {
         if (parameters.AccountID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.AccountID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.AccountID' cannot be null");
         }
 
         HttpRequest<AccountOnboardParams> request = new()
@@ -370,7 +370,7 @@ public sealed class AccountServiceWithRawResponse : IAccountServiceWithRawRespon
     {
         if (parameters.AccountID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.AccountID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.AccountID' cannot be null");
         }
 
         HttpRequest<AccountSimulateOnboardingParams> request = new()

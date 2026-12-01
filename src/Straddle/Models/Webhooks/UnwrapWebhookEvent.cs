@@ -758,7 +758,7 @@ public record class UnwrapWebhookEvent : ModelBase
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Match"/>
     /// if you need your function parameters to return something.</para>
     ///
-    /// <exception cref="StraddleInvalidDataException">
+    /// <exception cref="StraddleApiInvalidDataException">
     /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
     /// that doesn't match any variant's expected shape).
     /// </exception>
@@ -886,7 +886,7 @@ public record class UnwrapWebhookEvent : ModelBase
                 fundingEventEventV1(value);
                 break;
             default:
-                throw new StraddleInvalidDataException(
+                throw new StraddleApiInvalidDataException(
                     "Data did not match any variant of UnwrapWebhookEvent"
                 );
         }
@@ -899,7 +899,7 @@ public record class UnwrapWebhookEvent : ModelBase
     /// <para>Use the <c>TryPick</c> method(s) if you don't need to handle every variant, or <see cref="Switch"/>
     /// if you don't need your function parameters to return a value.</para>
     ///
-    /// <exception cref="StraddleInvalidDataException">
+    /// <exception cref="StraddleApiInvalidDataException">
     /// Thrown when the instance was constructed with an unknown variant (e.g. deserialized from raw data
     /// that doesn't match any variant's expected shape).
     /// </exception>
@@ -982,7 +982,7 @@ public record class UnwrapWebhookEvent : ModelBase
             UserCreatedV1WebhookEvent value => userCreatedV1(value),
             FundingEventCreatedV1WebhookEvent value => fundingEventCreatedV1(value),
             FundingEventEventV1WebhookEvent value => fundingEventEventV1(value),
-            _ => throw new StraddleInvalidDataException(
+            _ => throw new StraddleApiInvalidDataException(
                 "Data did not match any variant of UnwrapWebhookEvent"
             ),
         };
@@ -1063,7 +1063,7 @@ public record class UnwrapWebhookEvent : ModelBase
     ///
     /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
     ///
-    /// <exception cref="StraddleInvalidDataException">
+    /// <exception cref="StraddleApiInvalidDataException">
     /// Thrown when the instance does not pass validation.
     /// </exception>
     /// </summary>
@@ -1071,7 +1071,7 @@ public record class UnwrapWebhookEvent : ModelBase
     {
         if (this.Value == null)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 "Data did not match any variant of UnwrapWebhookEvent"
             );
         }
@@ -1169,7 +1169,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1186,7 +1186,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1203,7 +1203,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1220,7 +1220,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1237,7 +1237,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1254,7 +1254,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1271,7 +1271,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1288,7 +1288,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1305,7 +1305,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1322,7 +1322,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1339,7 +1339,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1356,7 +1356,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1373,7 +1373,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1390,7 +1390,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1407,7 +1407,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1424,7 +1424,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1441,7 +1441,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1458,7 +1458,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1475,7 +1475,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1492,7 +1492,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1509,7 +1509,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }
@@ -1526,7 +1526,7 @@ sealed class UnwrapWebhookEventConverter : JsonConverter<UnwrapWebhookEvent>
                 return new(deserialized, element);
             }
         }
-        catch (Exception e) when (e is JsonException || e is StraddleInvalidDataException)
+        catch (Exception e) when (e is JsonException || e is StraddleApiInvalidDataException)
         {
             // ignore
         }

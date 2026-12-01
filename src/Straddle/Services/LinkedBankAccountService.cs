@@ -19,7 +19,7 @@ public sealed class LinkedBankAccountService : ILinkedBankAccountService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public ILinkedBankAccountService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -27,7 +27,7 @@ public sealed class LinkedBankAccountService : ILinkedBankAccountService
         return new LinkedBankAccountService(this._client.WithOptions(modifier));
     }
 
-    public LinkedBankAccountService(IStraddleClient client)
+    public LinkedBankAccountService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -183,7 +183,7 @@ public sealed class LinkedBankAccountService : ILinkedBankAccountService
 public sealed class LinkedBankAccountServiceWithRawResponse
     : ILinkedBankAccountServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public ILinkedBankAccountServiceWithRawResponse WithOptions(
@@ -193,7 +193,7 @@ public sealed class LinkedBankAccountServiceWithRawResponse
         return new LinkedBankAccountServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public LinkedBankAccountServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public LinkedBankAccountServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -234,7 +234,7 @@ public sealed class LinkedBankAccountServiceWithRawResponse
     {
         if (parameters.LinkedBankAccountID == null)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 "'parameters.LinkedBankAccountID' cannot be null"
             );
         }
@@ -287,7 +287,7 @@ public sealed class LinkedBankAccountServiceWithRawResponse
     {
         if (parameters.LinkedBankAccountID == null)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 "'parameters.LinkedBankAccountID' cannot be null"
             );
         }
@@ -368,14 +368,14 @@ public sealed class LinkedBankAccountServiceWithRawResponse
     {
         if (parameters.LinkedBankAccountID == null)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 "'parameters.LinkedBankAccountID' cannot be null"
             );
         }
 
         HttpRequest<LinkedBankAccountCancelParams> request = new()
         {
-            Method = StraddleClientWithRawResponse.PatchMethod,
+            Method = StraddleApiClientWithRawResponse.PatchMethod,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);
@@ -421,7 +421,7 @@ public sealed class LinkedBankAccountServiceWithRawResponse
     {
         if (parameters.LinkedBankAccountID == null)
         {
-            throw new StraddleInvalidDataException(
+            throw new StraddleApiInvalidDataException(
                 "'parameters.LinkedBankAccountID' cannot be null"
             );
         }

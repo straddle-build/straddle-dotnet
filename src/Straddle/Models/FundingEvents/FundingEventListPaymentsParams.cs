@@ -12,7 +12,8 @@ using Straddle.Models.Accounts;
 namespace Straddle.Models.FundingEvents;
 
 /// <summary>
-/// Returns a paginated list of payments included in the funding event.
+/// Returns a paginated list of payments included in the specified funding event `id`.
+/// Includes each payment's type, status, amounts, and trace IDs.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -198,6 +199,9 @@ public record class FundingEventListPaymentsParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -216,6 +220,9 @@ public record class FundingEventListPaymentsParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -234,6 +241,9 @@ public record class FundingEventListPaymentsParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get
@@ -334,11 +344,33 @@ public record class FundingEventListPaymentsParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v1/funding_event_payments/{0}", this.ID)
+                + string.Format("/v1/funding_event_payments/{0}", PathSegment(this.ID, nameof(ID)))
         )
         {
             Query = this.QueryString(options),
         }.Uri;
+
+        static string PathSegment(object? value, string name)
+        {
+            var element = global::System.Text.Json.JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+            var raw = element.ValueKind switch
+            {
+                global::System.Text.Json.JsonValueKind.String => element.GetString(),
+                global::System.Text.Json.JsonValueKind.Null => null,
+                _ => element.GetRawText(),
+            };
+            if (raw is null or "" or "." or "..")
+            {
+                throw new global::System.ArgumentException(
+                    $"Path parameter '{name}' must not be null, empty, '.' or '..'.",
+                    name
+                );
+            }
+            return global::System.Uri.EscapeDataString(raw);
+        }
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
@@ -400,7 +432,7 @@ sealed class DefaultSortConverter : JsonConverter<DefaultSort>
                 DefaultSort.PaymentDate => "payment_date",
                 DefaultSort.EffectiveAt => "effective_at",
                 DefaultSort.ID => "id",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -454,7 +486,7 @@ sealed class FundingEventListPaymentsParamsSortByConverter
                 FundingEventListPaymentsParamsSortBy.PaymentDate => "payment_date",
                 FundingEventListPaymentsParamsSortBy.EffectiveAt => "effective_at",
                 FundingEventListPaymentsParamsSortBy.ID => "id",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

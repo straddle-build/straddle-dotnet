@@ -111,6 +111,9 @@ public record class AccountCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -129,6 +132,9 @@ public record class AccountCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -147,6 +153,9 @@ public record class AccountCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -315,7 +324,7 @@ sealed class AccessLevelConverter : JsonConverter<AccessLevel>
             {
                 AccessLevel.Standard => "standard",
                 AccessLevel.Managed => "managed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -359,7 +368,7 @@ sealed class AccountTypeConverter : JsonConverter<AccountType>
             value switch
             {
                 AccountType.Business => "business",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

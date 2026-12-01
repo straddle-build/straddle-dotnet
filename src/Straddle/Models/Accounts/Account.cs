@@ -81,12 +81,12 @@ public sealed record class Account : JsonModel
     /// <summary>
     /// The account type. Only `business` is supported.
     /// </summary>
-    public required ApiEnum<string, AccountType2> Type
+    public required ApiEnum<string, TypeModel> Type
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullClass<ApiEnum<string, AccountType2>>("type");
+            return this._rawData.GetNotNullClass<ApiEnum<string, TypeModel>>("type");
         }
         init { this._rawData.Set("type", value); }
     }
@@ -315,7 +315,7 @@ sealed class AccountAccessLevelConverter : JsonConverter<AccountAccessLevel>
             {
                 AccountAccessLevel.Standard => "standard",
                 AccountAccessLevel.Managed => "managed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -371,7 +371,7 @@ sealed class AccountStatusConverter : JsonConverter<AccountStatus>
                 AccountStatus.Active => "active",
                 AccountStatus.Rejected => "rejected",
                 AccountStatus.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -383,15 +383,15 @@ sealed class AccountStatusConverter : JsonConverter<AccountStatus>
 /// <summary>
 /// The account type. Only `business` is supported.
 /// </summary>
-[JsonConverter(typeof(AccountType2Converter))]
-public enum AccountType2
+[JsonConverter(typeof(TypeModelConverter))]
+public enum TypeModel
 {
     Business,
 }
 
-sealed class AccountType2Converter : JsonConverter<AccountType2>
+sealed class TypeModelConverter : JsonConverter<TypeModel>
 {
-    public override AccountType2 Read(
+    public override TypeModel Read(
         ref Utf8JsonReader reader,
         System::Type typeToConvert,
         JsonSerializerOptions options
@@ -399,14 +399,14 @@ sealed class AccountType2Converter : JsonConverter<AccountType2>
     {
         return JsonSerializer.Deserialize<string>(ref reader, options) switch
         {
-            "business" => AccountType2.Business,
-            _ => (AccountType2)(-1),
+            "business" => TypeModel.Business,
+            _ => (TypeModel)(-1),
         };
     }
 
     public override void Write(
         Utf8JsonWriter writer,
-        AccountType2 value,
+        TypeModel value,
         JsonSerializerOptions options
     )
     {
@@ -414,8 +414,8 @@ sealed class AccountType2Converter : JsonConverter<AccountType2>
             writer,
             value switch
             {
-                AccountType2.Business => "business",
-                _ => throw new StraddleInvalidDataException(
+                TypeModel.Business => "business",
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

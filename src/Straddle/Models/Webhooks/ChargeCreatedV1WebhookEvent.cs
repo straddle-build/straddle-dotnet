@@ -698,7 +698,7 @@ sealed class ConsentTypeConverter : JsonConverter<global::Straddle.Models.Webhoo
             {
                 global::Straddle.Models.Webhooks.ConsentType.Internet => "internet",
                 global::Straddle.Models.Webhooks.ConsentType.Signed => "signed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -761,7 +761,7 @@ sealed class ChargeCreatedV1WebhookEventDataStatusConverter
                 ChargeCreatedV1WebhookEventDataStatus.Pending => "pending",
                 ChargeCreatedV1WebhookEventDataStatus.Paid => "paid",
                 ChargeCreatedV1WebhookEventDataStatus.Reversed => "reversed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -1010,7 +1010,7 @@ sealed class ChargeCreatedV1WebhookEventDataStatusDetailsReasonConverter
                     "payout_refused",
                 ChargeCreatedV1WebhookEventDataStatusDetailsReason.Validating => "validating",
                 ChargeCreatedV1WebhookEventDataStatusDetailsReason.AutoHold => "auto_hold",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -1232,7 +1232,7 @@ sealed class StatusHistoryReasonConverter : JsonConverter<StatusHistoryReason>
                 StatusHistoryReason.PayoutRefused => "payout_refused",
                 StatusHistoryReason.Validating => "validating",
                 StatusHistoryReason.AutoHold => "auto_hold",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -1294,7 +1294,7 @@ sealed class StatusHistoryStatusConverter : JsonConverter<StatusHistoryStatus>
                 StatusHistoryStatus.Pending => "pending",
                 StatusHistoryStatus.Paid => "paid",
                 StatusHistoryStatus.Reversed => "reversed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -1547,7 +1547,7 @@ sealed class PaymentRailConverter : JsonConverter<global::Straddle.Models.Webhoo
             value switch
             {
                 global::Straddle.Models.Webhooks.PaymentRail.Ach => "ach",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

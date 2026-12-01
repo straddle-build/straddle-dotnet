@@ -76,7 +76,7 @@ sealed class SimulatedPaymentOutcomeConverter : JsonConverter<SimulatedPaymentOu
                 SimulatedPaymentOutcome.ReversedClosedBankAccount => "reversed_closed_bank_account",
                 SimulatedPaymentOutcome.FailedNotAuthorized => "failed_not_authorized",
                 SimulatedPaymentOutcome.ReversedNotAuthorized => "reversed_not_authorized",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

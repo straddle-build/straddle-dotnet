@@ -10,7 +10,8 @@ using Straddle.Core;
 namespace Straddle.Models.Bridge;
 
 /// <summary>
-/// Creates a paykey from a Plaid processor token.
+/// Creates a paykey from a customer's `plaid_token`. Returns the created paykey with
+/// its status, institution name, and bank details.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -100,6 +101,9 @@ public record class BridgeCreatePlaidPaykeyParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -118,6 +122,9 @@ public record class BridgeCreatePlaidPaykeyParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -136,6 +143,9 @@ public record class BridgeCreatePlaidPaykeyParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -154,6 +164,9 @@ public record class BridgeCreatePlaidPaykeyParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get

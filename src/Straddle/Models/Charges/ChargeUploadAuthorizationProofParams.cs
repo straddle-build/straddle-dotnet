@@ -43,6 +43,9 @@ public record class ChargeUploadAuthorizationProofParams : ParamsBase
         init { this._rawBodyData.Set("File", value); }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -61,6 +64,9 @@ public record class ChargeUploadAuthorizationProofParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -79,6 +85,9 @@ public record class ChargeUploadAuthorizationProofParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -97,6 +106,9 @@ public record class ChargeUploadAuthorizationProofParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get
@@ -207,11 +219,33 @@ public record class ChargeUploadAuthorizationProofParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v1/charges/{0}/authorization", this.ID)
+                + string.Format("/v1/charges/{0}/authorization", PathSegment(this.ID, nameof(ID)))
         )
         {
             Query = this.QueryString(options),
         }.Uri;
+
+        static string PathSegment(object? value, string name)
+        {
+            var element = global::System.Text.Json.JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+            var raw = element.ValueKind switch
+            {
+                global::System.Text.Json.JsonValueKind.String => element.GetString(),
+                global::System.Text.Json.JsonValueKind.Null => null,
+                _ => element.GetRawText(),
+            };
+            if (raw is null or "" or "." or "..")
+            {
+                throw new global::System.ArgumentException(
+                    $"Path parameter '{name}' must not be null, empty, '.' or '..'.",
+                    name
+                );
+            }
+            return global::System.Uri.EscapeDataString(raw);
+        }
     }
 
     internal override HttpContent? BodyContent()

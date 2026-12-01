@@ -10,7 +10,8 @@ using Straddle.Core;
 namespace Straddle.Models.Bridge;
 
 /// <summary>
-/// Creates a session token for the Bridge widget.
+/// Creates a `bridge_token` for a customer to initialize the Bridge widget. Use this
+/// token to connect bank accounts and create paykeys.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -68,6 +69,9 @@ public record class BridgeCreateTokenParams : ParamsBase
         init { this._rawBodyData.Set("external_id", value); }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -86,6 +90,9 @@ public record class BridgeCreateTokenParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -104,6 +111,9 @@ public record class BridgeCreateTokenParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -122,6 +132,9 @@ public record class BridgeCreateTokenParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get

@@ -1,5 +1,36 @@
 # Changelog
 
+## [1.1.0](https://github.com/straddle-build/straddle-dotnet/compare/v1.0.4...v1.1.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 8 breaking changes to the SDK surface.
+    - request-shape `CapabilityRequestCreateParams.charges.daily_amount` — shape kinds differ (primitive vs primitive) (breaking: changed in a way existing callers can observe)
+    - request-shape `CapabilityRequestCreateParams.charges.max_amount` — shape kinds differ (primitive vs primitive) (breaking: changed in a way existing callers can observe)
+    - request-shape `CapabilityRequestCreateParams.charges.monthly_amount` — shape kinds differ (primitive vs primitive) (breaking: changed in a way existing callers can observe)
+    - request-shape `CapabilityRequestCreateParams.payouts.daily_amount` — shape kinds differ (primitive vs primitive) (breaking: changed in a way existing callers can observe)
+    - request-shape `CapabilityRequestCreateParams.payouts.max_amount` — shape kinds differ (primitive vs primitive) (breaking: changed in a way existing callers can observe)
+    - request-shape `CapabilityRequestCreateParams.payouts.monthly_amount` — shape kinds differ (primitive vs primitive) (breaking: changed in a way existing callers can observe)
+    - types-classes `AccountSettings:AccountSettingsAccountSettings` — record only in before (breaking: removed; AccountSettingAccountSettings appeared in its place, likely a rename)
+    - types-classes `Accounts:AccountType2` — enum only in before (breaking: removed; TypeModel appeared in its place, likely a rename)
+
+### Features
+
+* **api:** update SDK surface (10 changes) ([9f0a0bd](https://github.com/straddle-build/straddle-dotnet/commit/9f0a0bd33d0efffe361ba8043a9949ea3971df1c))
+
+
+### Chores
+
+* release 1.1.0 ([61c37d1](https://github.com/straddle-build/straddle-dotnet/commit/61c37d10e9ebf43cce82663da2efd8cbfffd1e74))
+* temporarily align conflicting files for Scalar 0.47.0 / API 1.0.6 regeneration ([b31ef09](https://github.com/straddle-build/straddle-dotnet/commit/b31ef09fcdb4429242b2ceb975db6d7d907c3075))
+
+
+### Documentation
+
+* refresh .NET SDK quickstart and usage guide ([#5](https://github.com/straddle-build/straddle-dotnet/issues/5)) ([5157026](https://github.com/straddle-build/straddle-dotnet/commit/515702655f94e758fb573e4bf1f9c1082c1f83bf))
+* restore .NET README quickstart after 1.0.6 sync ([47b4ce4](https://github.com/straddle-build/straddle-dotnet/commit/47b4ce489a7eefaf0294db12c19685a10bbca944))
+
 ## [1.0.4](https://github.com/straddle-build/straddle-dotnet/compare/v1.0.0...v1.0.4) (2026-09-13)
 
 
