@@ -1,8 +1,8 @@
-# Straddle API
+# Straddle .NET SDK
 
 This library provides convenient access to the Straddle API from .NET applications written in C#.
 
-The full API of this library can be found in [api.md](https://github.com/straddle-build/straddle-dotnet/blob/main/api.md).
+The REST API documentation can be found on [docs.straddle.com](https://docs.straddle.com). The full API of this library can be found in [api.md](https://github.com/straddle-build/straddle-dotnet/blob/main/api.md).
 
 <br />
 
@@ -11,6 +11,7 @@ The full API of this library can be found in [api.md](https://github.com/straddl
 - [Installation](#installation)
 - [Usage](#usage)
 - [API Reference](https://github.com/straddle-build/straddle-dotnet/blob/main/api.md)
+- [Environments and account scoping](#environments-and-account-scoping)
 - [Requests and responses](#requests-and-responses)
 - [Raw responses](#raw-responses)
 - [Authentication](#authentication)
@@ -23,6 +24,8 @@ The full API of this library can be found in [api.md](https://github.com/straddl
 - [Reference](#reference)
 - [Semantic versioning](#semantic-versioning)
 - [Known gaps](#known-gaps)
+- [Advanced usage](#advanced-usage)
+- [Straddle documentation and support](#straddle-documentation-and-support)
 
 <br />
 
@@ -38,12 +41,11 @@ dotnet add package Straddle
 
 ```csharp
 using Straddle;
-using Straddle.Models.Accounts;
 
 // Configured using the BEARER environment variable
 var client = new StraddleApiClient();
 
-var result = await client.Accounts.List(new AccountListParams());
+var page = await client.Customers.List(new global::Straddle.Models.Customers.CustomerListParams { PageNumber = 1, PageSize = 10 });
 ```
 
 The examples in the following sections assume a `client` configured as shown above.
@@ -52,11 +54,21 @@ See the [API reference](https://github.com/straddle-build/straddle-dotnet/blob/m
 
 <br />
 
+## Environments and account scoping
+
+Create an API key in the [Straddle Dashboard](https://dashboard.straddle.com) and match it to the selected environment. Sandbox uses `https://sandbox.straddle.com` (the default) and Production uses `https://production.straddle.com`. You can also override the base URL with `STRADDLE_BASE_URL`. See [environments](https://docs.straddle.com/api-reference/environments) and [API authentication](https://docs.straddle.com/api-reference/authentication).
+
+For SaaS platform keys, pass the `Straddle-Account-Id` parameter to select the embedded account you are acting on. Direct accounts and marketplaces omit `Straddle-Account-Id` on customer, paykey, and Bridge calls and supply it only on seller-scoped operations such as charges and payouts. See [platform account scoping](https://docs.straddle.com/guides/embed/api-headers).
+
+For write operations, pass an `Idempotency-Key` (10 to 40 printable ASCII characters) and reuse the same key when retrying a request. Never reuse an idempotency key after a `400` response. See [idempotency](https://docs.straddle.com/api-reference/idempotency).
+
+<br />
+
 ## Requests and responses
 
 Each operation takes a `…Params` record and returns a model whose properties are read lazily from the raw JSON response, so an undocumented member costs nothing until it is asked for.
 
-For example, `client.Accounts.List` is called with `AccountListParams` and returns `Task<AccountList>`.
+For example, `client.Customers.List` is called with `CustomerListParams` and returns `Task<CustomerSummaryList>`.
 
 Generated XML documentation carries the OpenAPI descriptions where the document supplies them.
 
@@ -67,13 +79,11 @@ Generated XML documentation carries the OpenAPI descriptions where the document 
 The methods above deserialize the response and hand back the decoded value. To reach the status code, the headers, or the unparsed body, prefix the call with `WithRawResponse`:
 
 ```csharp
-using Straddle.Models.Accounts;
-
-var response = await client.WithRawResponse.Accounts.List(new AccountListParams());
+var response = await client.WithRawResponse.Customers.List(new global::Straddle.Models.Customers.CustomerListParams { PageNumber = 1, PageSize = 10 });
 var statusCode = response.StatusCode;
 var headers = response.Headers;
 
-var result = await response.Deserialize();
+var page = await response.Deserialize();
 
 // The underlying HttpResponseMessage is available as `response.RawMessage`.
 ```
@@ -118,11 +128,10 @@ Every 4xx subclass additionally inherits from `StraddleApi4xxException`. Outside
 ```csharp
 using System;
 using Straddle.Exceptions;
-using Straddle.Models.Accounts;
 
 try
 {
-    var result = await client.Accounts.List(new AccountListParams());
+    var page = await client.Customers.List(new global::Straddle.Models.Customers.CustomerListParams { PageNumber = 1, PageSize = 10 });
 }
 catch (StraddleApiApiException exception)
 {
@@ -313,5 +322,20 @@ Open an [issue](https://github.com/straddle-build/straddle-dotnet/issues) if you
 ## Known gaps
 
 Webhook helpers are not generated: deliveries decode into `Straddle.Models.Webhooks.UnwrapWebhookEvent`, but no method parses or verifies one. Verify each delivery's signature yourself before deserializing its body into this type.
+
+<br />
+
+## Advanced usage
+
+See [USAGE.md](./USAGE.md) for advanced client options, raw HTTP responses, proxies, exception types, and response validation.
+
+<br />
+
+## Straddle documentation and support
+
+- [API method reference](./api.md) for every generated method, parameter, and type.
+- [Straddle guides](https://docs.straddle.com) for payment flows, sandbox testing, and API concepts.
+- [API errors](https://docs.straddle.com/api-reference/errors) for status codes and recovery guidance.
+- [Straddle Dashboard](https://dashboard.straddle.com) for API keys, webhooks, and sandbox testing.
 
 Powered by Scalar.
