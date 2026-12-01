@@ -1,11 +1,11 @@
-# Straddle C# Reference
+# Straddle Api C# Reference
 
 ## Accounts
 
 ### Create
 
 ```csharp
-Create(AccountCreateParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> Create(AccountCreateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/accounts`
@@ -14,7 +14,8 @@ Create(AccountCreateParams parameters, CancellationToken cancellationToken = def
 ### Retrieve
 
 ```csharp
-Retrieve(AccountRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> Retrieve(AccountRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> Retrieve(string accountID, AccountRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/accounts/{account_id}`
@@ -23,7 +24,8 @@ Retrieve(AccountRetrieveParams parameters, CancellationToken cancellationToken =
 ### Update
 
 ```csharp
-Update(AccountUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> Update(AccountUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> Update(string accountID, AccountUpdateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/accounts/{account_id}`
@@ -32,7 +34,7 @@ Update(AccountUpdateParams parameters, CancellationToken cancellationToken = def
 ### List
 
 ```csharp
-List(AccountListParams parameters, CancellationToken cancellationToken = default)
+Task<AccountList> List(AccountListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/accounts`
@@ -41,7 +43,8 @@ List(AccountListParams parameters, CancellationToken cancellationToken = default
 ### Onboard
 
 ```csharp
-Onboard(AccountOnboardParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> Onboard(AccountOnboardParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> Onboard(string accountID, AccountOnboardParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/accounts/{account_id}/onboard`
@@ -50,7 +53,8 @@ Onboard(AccountOnboardParams parameters, CancellationToken cancellationToken = d
 ### SimulateOnboarding
 
 ```csharp
-SimulateOnboarding(AccountSimulateOnboardingParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> SimulateOnboarding(AccountSimulateOnboardingParams parameters, CancellationToken cancellationToken = default)
+Task<AccountResponse> SimulateOnboarding(string accountID, AccountSimulateOnboardingParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/accounts/{account_id}/simulate`
@@ -61,7 +65,8 @@ SimulateOnboarding(AccountSimulateOnboardingParams parameters, CancellationToken
 ### Create
 
 ```csharp
-Create(CapabilityRequestCreateParams parameters, CancellationToken cancellationToken = default)
+Task<CapabilityRequestList> Create(CapabilityRequestCreateParams parameters, CancellationToken cancellationToken = default)
+Task<CapabilityRequestList> Create(string accountID, CapabilityRequestCreateParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/accounts/{account_id}/capability_requests`
@@ -70,7 +75,8 @@ Create(CapabilityRequestCreateParams parameters, CancellationToken cancellationT
 ### List
 
 ```csharp
-List(CapabilityRequestListParams parameters, CancellationToken cancellationToken = default)
+Task<CapabilityRequestList> List(CapabilityRequestListParams parameters, CancellationToken cancellationToken = default)
+Task<CapabilityRequestList> List(string accountID, CapabilityRequestListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/accounts/{account_id}/capability_requests`
@@ -81,7 +87,7 @@ List(CapabilityRequestListParams parameters, CancellationToken cancellationToken
 ### Create
 
 ```csharp
-Create(LinkedBankAccountCreateParams parameters, CancellationToken cancellationToken = default)
+Task<LinkedBankAccountResponse> Create(LinkedBankAccountCreateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/linked_bank_accounts`
@@ -90,7 +96,8 @@ Create(LinkedBankAccountCreateParams parameters, CancellationToken cancellationT
 ### Retrieve
 
 ```csharp
-Retrieve(LinkedBankAccountRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<LinkedBankAccountResponse> Retrieve(LinkedBankAccountRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<LinkedBankAccountResponse> Retrieve(string linkedBankAccountID, LinkedBankAccountRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/linked_bank_accounts/{linked_bank_account_id}`
@@ -99,7 +106,8 @@ Retrieve(LinkedBankAccountRetrieveParams parameters, CancellationToken cancellat
 ### Update
 
 ```csharp
-Update(LinkedBankAccountUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<LinkedBankAccountResponse> Update(LinkedBankAccountUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<LinkedBankAccountResponse> Update(string linkedBankAccountID, LinkedBankAccountUpdateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/linked_bank_accounts/{linked_bank_account_id}`
@@ -108,7 +116,7 @@ Update(LinkedBankAccountUpdateParams parameters, CancellationToken cancellationT
 ### List
 
 ```csharp
-List(LinkedBankAccountListParams parameters, CancellationToken cancellationToken = default)
+Task<LinkedBankAccountList> List(LinkedBankAccountListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/linked_bank_accounts`
@@ -117,7 +125,8 @@ List(LinkedBankAccountListParams parameters, CancellationToken cancellationToken
 ### Cancel
 
 ```csharp
-Cancel(LinkedBankAccountCancelParams parameters, CancellationToken cancellationToken = default)
+Task<LinkedBankAccountResponse> Cancel(LinkedBankAccountCancelParams parameters, CancellationToken cancellationToken = default)
+Task<LinkedBankAccountResponse> Cancel(string linkedBankAccountID, LinkedBankAccountCancelParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PATCH /v1/linked_bank_accounts/{linked_bank_account_id}/cancel`
@@ -126,7 +135,8 @@ Cancel(LinkedBankAccountCancelParams parameters, CancellationToken cancellationT
 ### ListUnmasked
 
 ```csharp
-ListUnmasked(LinkedBankAccountListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedLinkedBankAccountResponse> ListUnmasked(LinkedBankAccountListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedLinkedBankAccountResponse> ListUnmasked(string linkedBankAccountID, LinkedBankAccountListUnmaskedParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/linked_bank_accounts/{linked_bank_account_id}/unmask`
@@ -137,7 +147,7 @@ ListUnmasked(LinkedBankAccountListUnmaskedParams parameters, CancellationToken c
 ### Create
 
 ```csharp
-Create(OrganizationCreateParams parameters, CancellationToken cancellationToken = default)
+Task<OrganizationResponse> Create(OrganizationCreateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/organizations`
@@ -146,7 +156,8 @@ Create(OrganizationCreateParams parameters, CancellationToken cancellationToken 
 ### Retrieve
 
 ```csharp
-Retrieve(OrganizationRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<OrganizationResponse> Retrieve(OrganizationRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<OrganizationResponse> Retrieve(string organizationID, OrganizationRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/organizations/{organization_id}`
@@ -155,7 +166,7 @@ Retrieve(OrganizationRetrieveParams parameters, CancellationToken cancellationTo
 ### List
 
 ```csharp
-List(OrganizationListParams parameters, CancellationToken cancellationToken = default)
+Task<OrganizationList> List(OrganizationListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/organizations`
@@ -166,7 +177,7 @@ List(OrganizationListParams parameters, CancellationToken cancellationToken = de
 ### Create
 
 ```csharp
-Create(RepresentativeCreateParams parameters, CancellationToken cancellationToken = default)
+Task<RepresentativeResponse> Create(RepresentativeCreateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/representatives`
@@ -175,7 +186,8 @@ Create(RepresentativeCreateParams parameters, CancellationToken cancellationToke
 ### Retrieve
 
 ```csharp
-Retrieve(RepresentativeRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<RepresentativeResponse> Retrieve(RepresentativeRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<RepresentativeResponse> Retrieve(string representativeID, RepresentativeRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/representatives/{representative_id}`
@@ -184,7 +196,8 @@ Retrieve(RepresentativeRetrieveParams parameters, CancellationToken cancellation
 ### Update
 
 ```csharp
-Update(RepresentativeUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<RepresentativeResponse> Update(RepresentativeUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<RepresentativeResponse> Update(string representativeID, RepresentativeUpdateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/representatives/{representative_id}`
@@ -193,7 +206,7 @@ Update(RepresentativeUpdateParams parameters, CancellationToken cancellationToke
 ### List
 
 ```csharp
-List(RepresentativeListParams parameters, CancellationToken cancellationToken = default)
+Task<RepresentativeList> List(RepresentativeListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/representatives`
@@ -202,7 +215,8 @@ List(RepresentativeListParams parameters, CancellationToken cancellationToken = 
 ### ListUnmasked
 
 ```csharp
-ListUnmasked(RepresentativeListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedRepresentativeResponse> ListUnmasked(RepresentativeListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedRepresentativeResponse> ListUnmasked(string representativeID, RepresentativeListUnmaskedParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/representatives/{representative_id}/unmask`
@@ -213,7 +227,7 @@ ListUnmasked(RepresentativeListUnmaskedParams parameters, CancellationToken canc
 ### CreateBankAccountPaykey
 
 ```csharp
-CreateBankAccountPaykey(BridgeCreateBankAccountPaykeyParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> CreateBankAccountPaykey(BridgeCreateBankAccountPaykeyParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/bridge/bank_account`
@@ -222,7 +236,7 @@ CreateBankAccountPaykey(BridgeCreateBankAccountPaykeyParams parameters, Cancella
 ### CreatePlaidPaykey
 
 ```csharp
-CreatePlaidPaykey(BridgeCreatePlaidPaykeyParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> CreatePlaidPaykey(BridgeCreatePlaidPaykeyParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/bridge/plaid`
@@ -231,7 +245,7 @@ CreatePlaidPaykey(BridgeCreatePlaidPaykeyParams parameters, CancellationToken ca
 ### CreateQuilttPaykey
 
 ```csharp
-CreateQuilttPaykey(BridgeCreateQuilttPaykeyParams parameters, CancellationToken cancellationToken = default)
+Task<RevealedPaykeyResponse> CreateQuilttPaykey(BridgeCreateQuilttPaykeyParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/bridge/quiltt`
@@ -240,7 +254,7 @@ CreateQuilttPaykey(BridgeCreateQuilttPaykeyParams parameters, CancellationToken 
 ### CreateToken
 
 ```csharp
-CreateToken(BridgeCreateTokenParams parameters, CancellationToken cancellationToken = default)
+Task<BridgeTokenResponse> CreateToken(BridgeCreateTokenParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/bridge/initialize`
@@ -251,7 +265,7 @@ CreateToken(BridgeCreateTokenParams parameters, CancellationToken cancellationTo
 ### Create
 
 ```csharp
-Create(CustomerCreateParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> Create(CustomerCreateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/customers`
@@ -260,7 +274,8 @@ Create(CustomerCreateParams parameters, CancellationToken cancellationToken = de
 ### Retrieve
 
 ```csharp
-Retrieve(CustomerRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> Retrieve(CustomerRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> Retrieve(string id, CustomerRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/customers/{id}`
@@ -269,7 +284,8 @@ Retrieve(CustomerRetrieveParams parameters, CancellationToken cancellationToken 
 ### Update
 
 ```csharp
-Update(CustomerUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> Update(CustomerUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> Update(string id, CustomerUpdateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/customers/{id}`
@@ -278,7 +294,7 @@ Update(CustomerUpdateParams parameters, CancellationToken cancellationToken = de
 ### List
 
 ```csharp
-List(CustomerListParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerSummaryList> List(CustomerListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/customers`
@@ -287,7 +303,8 @@ List(CustomerListParams parameters, CancellationToken cancellationToken = defaul
 ### Delete
 
 ```csharp
-Delete(CustomerDeleteParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> Delete(CustomerDeleteParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> Delete(string id, CustomerDeleteParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `DELETE /v1/customers/{id}`
@@ -296,7 +313,8 @@ Delete(CustomerDeleteParams parameters, CancellationToken cancellationToken = de
 ### ListUnmasked
 
 ```csharp
-ListUnmasked(CustomerListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedCustomerResponse> ListUnmasked(CustomerListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedCustomerResponse> ListUnmasked(string id, CustomerListUnmaskedParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/customers/{id}/unmasked`
@@ -305,7 +323,8 @@ ListUnmasked(CustomerListUnmaskedParams parameters, CancellationToken cancellati
 ### RefreshReview
 
 ```csharp
-RefreshReview(CustomerRefreshReviewParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> RefreshReview(CustomerRefreshReviewParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> RefreshReview(string id, CustomerRefreshReviewParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/customers/{id}/refresh_review`
@@ -316,7 +335,8 @@ RefreshReview(CustomerRefreshReviewParams parameters, CancellationToken cancella
 ### List
 
 ```csharp
-List(ReviewListParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerReviewResponse> List(ReviewListParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerReviewResponse> List(string id, ReviewListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/customers/{id}/review`
@@ -325,7 +345,8 @@ List(ReviewListParams parameters, CancellationToken cancellationToken = default)
 ### SetVerificationDecision
 
 ```csharp
-SetVerificationDecision(ReviewSetVerificationDecisionParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> SetVerificationDecision(ReviewSetVerificationDecisionParams parameters, CancellationToken cancellationToken = default)
+Task<CustomerResponse> SetVerificationDecision(string id, ReviewSetVerificationDecisionParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PATCH /v1/customers/{id}/review`
@@ -336,7 +357,8 @@ SetVerificationDecision(ReviewSetVerificationDecisionParams parameters, Cancella
 ### Retrieve
 
 ```csharp
-Retrieve(PaykeyRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> Retrieve(PaykeyRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> Retrieve(string id, PaykeyRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/paykeys/{id}`
@@ -345,7 +367,7 @@ Retrieve(PaykeyRetrieveParams parameters, CancellationToken cancellationToken = 
 ### List
 
 ```csharp
-List(PaykeyListParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeySummaryList> List(PaykeyListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/paykeys`
@@ -354,7 +376,8 @@ List(PaykeyListParams parameters, CancellationToken cancellationToken = default)
 ### Cancel
 
 ```csharp
-Cancel(PaykeyCancelParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> Cancel(PaykeyCancelParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> Cancel(string id, PaykeyCancelParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/paykeys/{id}/cancel`
@@ -363,7 +386,8 @@ Cancel(PaykeyCancelParams parameters, CancellationToken cancellationToken = defa
 ### ListUnmasked
 
 ```csharp
-ListUnmasked(PaykeyListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedPaykeyResponse> ListUnmasked(PaykeyListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedPaykeyResponse> ListUnmasked(string id, PaykeyListUnmaskedParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/paykeys/{id}/unmasked`
@@ -372,7 +396,8 @@ ListUnmasked(PaykeyListUnmaskedParams parameters, CancellationToken cancellation
 ### RefreshBalance
 
 ```csharp
-RefreshBalance(PaykeyRefreshBalanceParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> RefreshBalance(PaykeyRefreshBalanceParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> RefreshBalance(string id, PaykeyRefreshBalanceParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/paykeys/{id}/refresh_balance`
@@ -381,7 +406,8 @@ RefreshBalance(PaykeyRefreshBalanceParams parameters, CancellationToken cancella
 ### RefreshReview
 
 ```csharp
-RefreshReview(PaykeyRefreshReviewParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> RefreshReview(PaykeyRefreshReviewParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> RefreshReview(string id, PaykeyRefreshReviewParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/paykeys/{id}/refresh_review`
@@ -390,7 +416,8 @@ RefreshReview(PaykeyRefreshReviewParams parameters, CancellationToken cancellati
 ### Reveal
 
 ```csharp
-Reveal(PaykeyRevealParams parameters, CancellationToken cancellationToken = default)
+Task<RevealedPaykeyResponse> Reveal(PaykeyRevealParams parameters, CancellationToken cancellationToken = default)
+Task<RevealedPaykeyResponse> Reveal(string id, PaykeyRevealParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/paykeys/{id}/reveal`
@@ -399,7 +426,8 @@ Reveal(PaykeyRevealParams parameters, CancellationToken cancellationToken = defa
 ### Unblock
 
 ```csharp
-Unblock(PaykeyUnblockParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> Unblock(PaykeyUnblockParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> Unblock(string id, PaykeyUnblockParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PATCH /v1/paykeys/{id}/unblock`
@@ -410,7 +438,8 @@ Unblock(PaykeyUnblockParams parameters, CancellationToken cancellationToken = de
 ### List
 
 ```csharp
-List(ReviewListParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyReviewResponse> List(ReviewListParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyReviewResponse> List(string id, ReviewListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/paykeys/{id}/review`
@@ -419,7 +448,8 @@ List(ReviewListParams parameters, CancellationToken cancellationToken = default)
 ### SetVerificationDecision
 
 ```csharp
-SetVerificationDecision(ReviewSetVerificationDecisionParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> SetVerificationDecision(ReviewSetVerificationDecisionParams parameters, CancellationToken cancellationToken = default)
+Task<PaykeyResponse> SetVerificationDecision(string id, ReviewSetVerificationDecisionParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PATCH /v1/paykeys/{id}/review`
@@ -430,7 +460,7 @@ SetVerificationDecision(ReviewSetVerificationDecisionParams parameters, Cancella
 ### Create
 
 ```csharp
-Create(ChargeCreateParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Create(ChargeCreateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/charges`
@@ -439,7 +469,8 @@ Create(ChargeCreateParams parameters, CancellationToken cancellationToken = defa
 ### Retrieve
 
 ```csharp
-Retrieve(ChargeRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Retrieve(ChargeRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Retrieve(string id, ChargeRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/charges/{id}`
@@ -448,7 +479,8 @@ Retrieve(ChargeRetrieveParams parameters, CancellationToken cancellationToken = 
 ### Update
 
 ```csharp
-Update(ChargeUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Update(ChargeUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Update(string id, ChargeUpdateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/charges/{id}`
@@ -457,7 +489,8 @@ Update(ChargeUpdateParams parameters, CancellationToken cancellationToken = defa
 ### Cancel
 
 ```csharp
-Cancel(ChargeCancelParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Cancel(ChargeCancelParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Cancel(string id, ChargeCancelParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/charges/{id}/cancel`
@@ -466,7 +499,8 @@ Cancel(ChargeCancelParams parameters, CancellationToken cancellationToken = defa
 ### Hold
 
 ```csharp
-Hold(ChargeHoldParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Hold(ChargeHoldParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Hold(string id, ChargeHoldParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/charges/{id}/hold`
@@ -475,7 +509,8 @@ Hold(ChargeHoldParams parameters, CancellationToken cancellationToken = default)
 ### ListUnmasked
 
 ```csharp
-ListUnmasked(ChargeListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedChargeResponse> ListUnmasked(ChargeListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedChargeResponse> ListUnmasked(string id, ChargeListUnmaskedParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/charges/{id}/unmask`
@@ -484,7 +519,8 @@ ListUnmasked(ChargeListUnmaskedParams parameters, CancellationToken cancellation
 ### Refund
 
 ```csharp
-Refund(ChargeRefundParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Refund(ChargeRefundParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Refund(string id, ChargeRefundParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/charges/{id}/refund`
@@ -493,7 +529,8 @@ Refund(ChargeRefundParams parameters, CancellationToken cancellationToken = defa
 ### Release
 
 ```csharp
-Release(ChargeReleaseParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Release(ChargeReleaseParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Release(string id, ChargeReleaseParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/charges/{id}/release`
@@ -502,7 +539,8 @@ Release(ChargeReleaseParams parameters, CancellationToken cancellationToken = de
 ### Resubmit
 
 ```csharp
-Resubmit(ChargeResubmitParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Resubmit(ChargeResubmitParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> Resubmit(string id, ChargeResubmitParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/charges/{id}/resubmit`
@@ -511,7 +549,8 @@ Resubmit(ChargeResubmitParams parameters, CancellationToken cancellationToken = 
 ### UploadAuthorizationProof
 
 ```csharp
-UploadAuthorizationProof(ChargeUploadAuthorizationProofParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> UploadAuthorizationProof(ChargeUploadAuthorizationProofParams parameters, CancellationToken cancellationToken = default)
+Task<ChargeResponse> UploadAuthorizationProof(string id, ChargeUploadAuthorizationProofParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/charges/{id}/authorization`
@@ -522,7 +561,8 @@ UploadAuthorizationProof(ChargeUploadAuthorizationProofParams parameters, Cancel
 ### Retrieve
 
 ```csharp
-Retrieve(FundingEventRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<FundingEventResponse> Retrieve(FundingEventRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<FundingEventResponse> Retrieve(string id, FundingEventRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/funding_events/{id}`
@@ -531,7 +571,7 @@ Retrieve(FundingEventRetrieveParams parameters, CancellationToken cancellationTo
 ### List
 
 ```csharp
-List(FundingEventListParams parameters, CancellationToken cancellationToken = default)
+Task<FundingEventSummaryList> List(FundingEventListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/funding_events`
@@ -540,7 +580,8 @@ List(FundingEventListParams parameters, CancellationToken cancellationToken = de
 ### ListPayments
 
 ```csharp
-ListPayments(FundingEventListPaymentsParams parameters, CancellationToken cancellationToken = default)
+Task<FundingEventPaymentList> ListPayments(FundingEventListPaymentsParams parameters, CancellationToken cancellationToken = default)
+Task<FundingEventPaymentList> ListPayments(string id, FundingEventListPaymentsParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/funding_event_payments/{id}`
@@ -549,7 +590,7 @@ ListPayments(FundingEventListPaymentsParams parameters, CancellationToken cancel
 ### Simulate
 
 ```csharp
-Simulate(FundingEventSimulateParams parameters, CancellationToken cancellationToken = default)
+Task<FundingEventSimulation> Simulate(FundingEventSimulateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/funding_events/simulate`
@@ -560,7 +601,7 @@ Simulate(FundingEventSimulateParams parameters, CancellationToken cancellationTo
 ### List
 
 ```csharp
-List(PaymentListParams parameters, CancellationToken cancellationToken = default)
+Task<PaymentSummaryList> List(PaymentListParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/payments`
@@ -571,7 +612,7 @@ List(PaymentListParams parameters, CancellationToken cancellationToken = default
 ### Create
 
 ```csharp
-Create(PayoutCreateParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Create(PayoutCreateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/payouts`
@@ -580,7 +621,8 @@ Create(PayoutCreateParams parameters, CancellationToken cancellationToken = defa
 ### Retrieve
 
 ```csharp
-Retrieve(PayoutRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Retrieve(PayoutRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Retrieve(string id, PayoutRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/payouts/{id}`
@@ -589,7 +631,8 @@ Retrieve(PayoutRetrieveParams parameters, CancellationToken cancellationToken = 
 ### Update
 
 ```csharp
-Update(PayoutUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Update(PayoutUpdateParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Update(string id, PayoutUpdateParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/payouts/{id}`
@@ -598,7 +641,8 @@ Update(PayoutUpdateParams parameters, CancellationToken cancellationToken = defa
 ### Cancel
 
 ```csharp
-Cancel(PayoutCancelParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Cancel(PayoutCancelParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Cancel(string id, PayoutCancelParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/payouts/{id}/cancel`
@@ -607,7 +651,8 @@ Cancel(PayoutCancelParams parameters, CancellationToken cancellationToken = defa
 ### Hold
 
 ```csharp
-Hold(PayoutHoldParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Hold(PayoutHoldParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Hold(string id, PayoutHoldParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/payouts/{id}/hold`
@@ -616,7 +661,8 @@ Hold(PayoutHoldParams parameters, CancellationToken cancellationToken = default)
 ### ListUnmasked
 
 ```csharp
-ListUnmasked(PayoutListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedPayoutResponse> ListUnmasked(PayoutListUnmaskedParams parameters, CancellationToken cancellationToken = default)
+Task<UnmaskedPayoutResponse> ListUnmasked(string id, PayoutListUnmaskedParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/payouts/{id}/unmask`
@@ -625,7 +671,8 @@ ListUnmasked(PayoutListUnmaskedParams parameters, CancellationToken cancellation
 ### Release
 
 ```csharp
-Release(PayoutReleaseParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Release(PayoutReleaseParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Release(string id, PayoutReleaseParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `PUT /v1/payouts/{id}/release`
@@ -634,7 +681,8 @@ Release(PayoutReleaseParams parameters, CancellationToken cancellationToken = de
 ### Resubmit
 
 ```csharp
-Resubmit(PayoutResubmitParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Resubmit(PayoutResubmitParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> Resubmit(string id, PayoutResubmitParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/payouts/{id}/resubmit`
@@ -643,7 +691,8 @@ Resubmit(PayoutResubmitParams parameters, CancellationToken cancellationToken = 
 ### UploadAuthorizationProof
 
 ```csharp
-UploadAuthorizationProof(PayoutUploadAuthorizationProofParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> UploadAuthorizationProof(PayoutUploadAuthorizationProofParams parameters, CancellationToken cancellationToken = default)
+Task<PayoutResponse> UploadAuthorizationProof(string id, PayoutUploadAuthorizationProofParams parameters, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `POST /v1/payouts/{id}/authorization`
@@ -654,7 +703,8 @@ UploadAuthorizationProof(PayoutUploadAuthorizationProofParams parameters, Cancel
 ### Retrieve
 
 ```csharp
-Retrieve(AccountSettingRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<AccountSettingsResponse> Retrieve(AccountSettingRetrieveParams parameters, CancellationToken cancellationToken = default)
+Task<AccountSettingsResponse> Retrieve(string accountID, AccountSettingRetrieveParams? parameters = null, CancellationToken cancellationToken = default)
 ```
 
 - HTTP: `GET /v1/account_settings/{account_id}`

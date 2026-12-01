@@ -333,7 +333,7 @@ sealed class PlatformEventV1WebhookEventDataStatusConverter
                 PlatformEventV1WebhookEventDataStatus.Active => "active",
                 PlatformEventV1WebhookEventDataStatus.Rejected => "rejected",
                 PlatformEventV1WebhookEventDataStatus.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -500,7 +500,7 @@ sealed class StatusDetailReasonConverter : JsonConverter<StatusDetailReason>
                 StatusDetailReason.FailedVerification => "failed_verification",
                 StatusDetailReason.Disabled => "disabled",
                 StatusDetailReason.Terminated => "terminated",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -540,7 +540,7 @@ sealed class SourceConverter : JsonConverter<Source>
             value switch
             {
                 Source.Watchtower => "watchtower",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

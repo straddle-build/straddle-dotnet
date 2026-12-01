@@ -260,7 +260,7 @@ sealed class LinkedBankAccountPurposeConverter : JsonConverter<LinkedBankAccount
                 LinkedBankAccountPurpose.Charges => "charges",
                 LinkedBankAccountPurpose.Payouts => "payouts",
                 LinkedBankAccountPurpose.Billing => "billing",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -319,7 +319,7 @@ sealed class LinkedBankAccountStatusConverter : JsonConverter<LinkedBankAccountS
                 LinkedBankAccountStatus.Rejected => "rejected",
                 LinkedBankAccountStatus.Inactive => "inactive",
                 LinkedBankAccountStatus.Canceled => "canceled",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

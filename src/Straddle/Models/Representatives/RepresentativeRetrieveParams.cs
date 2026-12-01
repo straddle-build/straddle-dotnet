@@ -9,7 +9,9 @@ using Straddle.Core;
 namespace Straddle.Models.Representatives;
 
 /// <summary>
-/// Returns the representative with the specified ID.
+/// Returns the representative with the specified `representative_id`. Includes
+/// personal details, verification status, and ownership or control relationship
+/// flags.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -19,6 +21,9 @@ public record class RepresentativeRetrieveParams : ParamsBase
 {
     public string? RepresentativeID { get; init; }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -37,6 +42,9 @@ public record class RepresentativeRetrieveParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -138,11 +146,36 @@ public record class RepresentativeRetrieveParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v1/representatives/{0}", this.RepresentativeID)
+                + string.Format(
+                    "/v1/representatives/{0}",
+                    PathSegment(this.RepresentativeID, nameof(RepresentativeID))
+                )
         )
         {
             Query = this.QueryString(options),
         }.Uri;
+
+        static string PathSegment(object? value, string name)
+        {
+            var element = global::System.Text.Json.JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+            var raw = element.ValueKind switch
+            {
+                global::System.Text.Json.JsonValueKind.String => element.GetString(),
+                global::System.Text.Json.JsonValueKind.Null => null,
+                _ => element.GetRawText(),
+            };
+            if (raw is null or "" or "." or "..")
+            {
+                throw new global::System.ArgumentException(
+                    $"Path parameter '{name}' must not be null, empty, '.' or '..'.",
+                    name
+                );
+            }
+            return global::System.Uri.EscapeDataString(raw);
+        }
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)

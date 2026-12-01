@@ -37,7 +37,8 @@ public interface IAccountService
     );
 
     /// <summary>
-    /// Returns the account with the specified ID.
+    /// Returns the account with the specified `account_id`. Includes the account's
+    /// status, business profile, capabilities, settings, and access level.
     /// </summary>
     Task<AccountResponse> Retrieve(
         AccountRetrieveParams parameters,

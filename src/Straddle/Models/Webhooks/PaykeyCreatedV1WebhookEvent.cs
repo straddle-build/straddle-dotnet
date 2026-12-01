@@ -431,7 +431,7 @@ sealed class PaykeyCreatedV1WebhookEventDataStatusConverter
                 PaykeyCreatedV1WebhookEventDataStatus.Rejected => "rejected",
                 PaykeyCreatedV1WebhookEventDataStatus.Review => "review",
                 PaykeyCreatedV1WebhookEventDataStatus.Blocked => "blocked",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -461,7 +461,9 @@ public sealed record class PaykeyCreatedV1WebhookEventDataBalance : JsonModel
     }
 
     /// <summary>
-    /// Most recently retrieved account balance in dollars.
+    /// Most recently retrieved account balance in dollars. Unlike REST paykey
+    /// responses, which report `account_balance` in cents, this webhook field uses
+    /// dollars.
     /// </summary>
     public double? AccountBalance
     {
@@ -877,7 +879,7 @@ sealed class PaykeyCreatedV1WebhookEventDataStatusDetailsReasonConverter
                     "payout_refused",
                 PaykeyCreatedV1WebhookEventDataStatusDetailsReason.Validating => "validating",
                 PaykeyCreatedV1WebhookEventDataStatusDetailsReason.AutoHold => "auto_hold",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

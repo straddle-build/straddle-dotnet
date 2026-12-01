@@ -21,7 +21,7 @@ public sealed class PaykeyService : IPaykeyService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IPaykeyService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -29,7 +29,7 @@ public sealed class PaykeyService : IPaykeyService
         return new PaykeyService(this._client.WithOptions(modifier));
     }
 
-    public PaykeyService(IStraddleClient client)
+    public PaykeyService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -227,7 +227,7 @@ public sealed class PaykeyService : IPaykeyService
 /// <inheritdoc/>
 public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IPaykeyServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -235,7 +235,7 @@ public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
         return new PaykeyServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public PaykeyServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public PaykeyServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
 
@@ -256,7 +256,7 @@ public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PaykeyRetrieveParams> request = new()
@@ -331,7 +331,7 @@ public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PaykeyCancelParams> request = new()
@@ -376,7 +376,7 @@ public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PaykeyListUnmaskedParams> request = new()
@@ -421,7 +421,7 @@ public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PaykeyRefreshBalanceParams> request = new()
@@ -466,7 +466,7 @@ public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PaykeyRefreshReviewParams> request = new()
@@ -511,7 +511,7 @@ public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PaykeyRevealParams> request = new()
@@ -556,12 +556,12 @@ public sealed class PaykeyServiceWithRawResponse : IPaykeyServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PaykeyUnblockParams> request = new()
         {
-            Method = StraddleClientWithRawResponse.PatchMethod,
+            Method = StraddleApiClientWithRawResponse.PatchMethod,
             Params = parameters,
         };
         var response = await this._client.Execute(request, cancellationToken).ConfigureAwait(false);

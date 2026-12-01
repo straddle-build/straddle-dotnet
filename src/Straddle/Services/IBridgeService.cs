@@ -30,7 +30,8 @@ public interface IBridgeService
     IBridgeService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// Creates a paykey from a routing number, account number, and account type.
+    /// Creates a paykey directly from a customer's `routing_number`, `account_number`,
+    /// and `account_type`. Returns the new paykey with its status and bank details.
     /// </summary>
     Task<PaykeyResponse> CreateBankAccountPaykey(
         BridgeCreateBankAccountPaykeyParams parameters,
@@ -38,7 +39,8 @@ public interface IBridgeService
     );
 
     /// <summary>
-    /// Creates a paykey from a Plaid processor token.
+    /// Creates a paykey from a customer's `plaid_token`. Returns the created paykey with
+    /// its status, institution name, and bank details.
     /// </summary>
     Task<PaykeyResponse> CreatePlaidPaykey(
         BridgeCreatePlaidPaykeyParams parameters,
@@ -46,7 +48,8 @@ public interface IBridgeService
     );
 
     /// <summary>
-    /// Creates a paykey from a Quiltt processor token.
+    /// Creates a paykey from a customer's `quiltt_token`. Returns the created paykey with
+    /// its unmasked `paykey` value, status, and bank details.
     /// </summary>
     Task<RevealedPaykeyResponse> CreateQuilttPaykey(
         BridgeCreateQuilttPaykeyParams parameters,
@@ -54,7 +57,8 @@ public interface IBridgeService
     );
 
     /// <summary>
-    /// Creates a session token for the Bridge widget.
+    /// Creates a `bridge_token` for a customer to initialize the Bridge widget. Use this
+    /// token to connect bank accounts and create paykeys.
     /// </summary>
     Task<BridgeTokenResponse> CreateToken(
         BridgeCreateTokenParams parameters,

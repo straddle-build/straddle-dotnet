@@ -20,7 +20,7 @@ public sealed class CustomerService : ICustomerService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public ICustomerService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -28,7 +28,7 @@ public sealed class CustomerService : ICustomerService
         return new CustomerService(this._client.WithOptions(modifier));
     }
 
-    public CustomerService(IStraddleClient client)
+    public CustomerService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -188,7 +188,7 @@ public sealed class CustomerService : ICustomerService
 /// <inheritdoc/>
 public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public ICustomerServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -196,7 +196,7 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
         return new CustomerServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public CustomerServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public CustomerServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
 
@@ -245,7 +245,7 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<CustomerRetrieveParams> request = new()
@@ -290,7 +290,7 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<CustomerUpdateParams> request = new()
@@ -363,7 +363,7 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<CustomerDeleteParams> request = new()
@@ -408,7 +408,7 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<CustomerListUnmaskedParams> request = new()
@@ -453,7 +453,7 @@ public sealed class CustomerServiceWithRawResponse : ICustomerServiceWithRawResp
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<CustomerRefreshReviewParams> request = new()

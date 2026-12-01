@@ -19,7 +19,7 @@ public sealed class OrganizationService : IOrganizationService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IOrganizationService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -27,7 +27,7 @@ public sealed class OrganizationService : IOrganizationService
         return new OrganizationService(this._client.WithOptions(modifier));
     }
 
-    public OrganizationService(IStraddleClient client)
+    public OrganizationService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -94,7 +94,7 @@ public sealed class OrganizationService : IOrganizationService
 /// <inheritdoc/>
 public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IOrganizationServiceWithRawResponse WithOptions(
@@ -104,7 +104,7 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
         return new OrganizationServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public OrganizationServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public OrganizationServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -145,7 +145,7 @@ public sealed class OrganizationServiceWithRawResponse : IOrganizationServiceWit
     {
         if (parameters.OrganizationID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.OrganizationID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.OrganizationID' cannot be null");
         }
 
         HttpRequest<OrganizationRetrieveParams> request = new()

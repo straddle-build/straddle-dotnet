@@ -8,12 +8,9 @@ using Straddle.Core;
 namespace Straddle.Models.AccountSettings;
 
 [JsonConverter(
-    typeof(JsonModelConverter<
-        AccountSettingsAccountSettings,
-        AccountSettingsAccountSettingsFromRaw
-    >)
+    typeof(JsonModelConverter<AccountSettingAccountSettings, AccountSettingAccountSettingsFromRaw>)
 )]
-public sealed record class AccountSettingsAccountSettings : JsonModel
+public sealed record class AccountSettingAccountSettings : JsonModel
 {
     public required ChargeSettings Charges
     {
@@ -97,31 +94,31 @@ public sealed record class AccountSettingsAccountSettings : JsonModel
         this.StatementSettings.Validate();
     }
 
-    public AccountSettingsAccountSettings() { }
+    public AccountSettingAccountSettings() { }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    public AccountSettingsAccountSettings(
-        AccountSettingsAccountSettings accountSettingsAccountSettings
+    public AccountSettingAccountSettings(
+        AccountSettingAccountSettings accountSettingAccountSettings
     )
-        : base(accountSettingsAccountSettings) { }
+        : base(accountSettingAccountSettings) { }
 #pragma warning restore CS8618
 
-    public AccountSettingsAccountSettings(IReadOnlyDictionary<string, JsonElement> rawData)
+    public AccountSettingAccountSettings(IReadOnlyDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 
 #pragma warning disable CS8618
     [SetsRequiredMembers]
-    AccountSettingsAccountSettings(FrozenDictionary<string, JsonElement> rawData)
+    AccountSettingAccountSettings(FrozenDictionary<string, JsonElement> rawData)
     {
         this._rawData = new(rawData);
     }
 #pragma warning restore CS8618
 
-    /// <inheritdoc cref="AccountSettingsAccountSettingsFromRaw.FromRawUnchecked"/>
-    public static AccountSettingsAccountSettings FromRawUnchecked(
+    /// <inheritdoc cref="AccountSettingAccountSettingsFromRaw.FromRawUnchecked"/>
+    public static AccountSettingAccountSettings FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
     )
     {
@@ -129,10 +126,10 @@ public sealed record class AccountSettingsAccountSettings : JsonModel
     }
 }
 
-class AccountSettingsAccountSettingsFromRaw : IFromRawJson<AccountSettingsAccountSettings>
+class AccountSettingAccountSettingsFromRaw : IFromRawJson<AccountSettingAccountSettings>
 {
     /// <inheritdoc/>
-    public AccountSettingsAccountSettings FromRawUnchecked(
+    public AccountSettingAccountSettings FromRawUnchecked(
         IReadOnlyDictionary<string, JsonElement> rawData
-    ) => AccountSettingsAccountSettings.FromRawUnchecked(rawData);
+    ) => AccountSettingAccountSettings.FromRawUnchecked(rawData);
 }

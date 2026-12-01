@@ -46,7 +46,7 @@ sealed class CorrelationBucketConverter : JsonConverter<CorrelationBucket>
                 CorrelationBucket.PotentialMatch => "potential_match",
                 CorrelationBucket.LikelyMatch => "likely_match",
                 CorrelationBucket.HighConfidence => "high_confidence",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

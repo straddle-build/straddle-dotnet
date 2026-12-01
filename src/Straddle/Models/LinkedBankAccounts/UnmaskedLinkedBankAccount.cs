@@ -225,7 +225,7 @@ sealed class UnmaskedLinkedBankAccountStatusConverter
                 UnmaskedLinkedBankAccountStatus.Rejected => "rejected",
                 UnmaskedLinkedBankAccountStatus.Inactive => "inactive",
                 UnmaskedLinkedBankAccountStatus.Canceled => "canceled",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

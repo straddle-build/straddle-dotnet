@@ -166,7 +166,7 @@ sealed class ResponseTypeConverter
                 global::Straddle.Models.CapabilityRequests.ResponseType.Array => "array",
                 global::Straddle.Models.CapabilityRequests.ResponseType.Error => "error",
                 global::Straddle.Models.CapabilityRequests.ResponseType.None => "none",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

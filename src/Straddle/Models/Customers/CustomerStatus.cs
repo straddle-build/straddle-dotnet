@@ -49,7 +49,7 @@ sealed class CustomerStatusConverter : JsonConverter<CustomerStatus>
                 CustomerStatus.Verified => "verified",
                 CustomerStatus.Inactive => "inactive",
                 CustomerStatus.Rejected => "rejected",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

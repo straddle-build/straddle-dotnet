@@ -19,7 +19,7 @@ dotnet add package Straddle
 using Straddle;
 
 // Configured using the BEARER environment variable
-var client = new StraddleClient();
+var client = new StraddleApiClient();
 ```
 
 Provide credentials using the options below. Environment variables are read automatically when the target runtime supports them:
@@ -33,7 +33,7 @@ using Straddle;
 using Straddle.Models.Accounts;
 
 // Configured using the BEARER environment variable
-var client = new StraddleClient();
+var client = new StraddleApiClient();
 
 var result = await client.Accounts.List(new AccountListParams());
 ```
@@ -42,24 +42,24 @@ Method names, parameter shapes, and response types are generated from the API de
 
 ## Error handling
 
-A non-success response throws a subclass of `StraddleApiException`, chosen by the status:
+A non-success response throws a subclass of `StraddleApiApiException`, chosen by the status:
 
 | Status | Exception |
 | --- | --- |
-| 400 | `StraddleBadRequestException` |
-| 401 | `StraddleUnauthorizedException` |
-| 403 | `StraddleForbiddenException` |
-| 404 | `StraddleNotFoundException` |
-| 422 | `StraddleUnprocessableEntityException` |
-| 429 | `StraddleRateLimitException` |
-| 5xx | `Straddle5xxException` |
-| others | `StraddleUnexpectedStatusCodeException` |
+| 400 | `StraddleApiBadRequestException` |
+| 401 | `StraddleApiUnauthorizedException` |
+| 403 | `StraddleApiForbiddenException` |
+| 404 | `StraddleApiNotFoundException` |
+| 422 | `StraddleApiUnprocessableEntityException` |
+| 429 | `StraddleApiRateLimitException` |
+| 5xx | `StraddleApi5xxException` |
+| others | `StraddleApiUnexpectedStatusCodeException` |
 
-Every 4xx subclass additionally inherits from `Straddle4xxException`. Outside that hierarchy:
+Every 4xx subclass additionally inherits from `StraddleApi4xxException`. Outside that hierarchy:
 
-- `StraddleIOException` — transport failures, so a connection error is never mistaken for an API error.
-- `StraddleInvalidDataException` — a successfully parsed response that does not match the expected type, thrown when the mismatched property is read.
-- `StraddleException` — base class for every exception above.
+- `StraddleApiIOException` — transport failures, so a connection error is never mistaken for an API error.
+- `StraddleApiInvalidDataException` — a successfully parsed response that does not match the expected type, thrown when the mismatched property is read.
+- `StraddleApiException` — base class for every exception above.
 
 ```csharp
 using System;
@@ -70,7 +70,7 @@ try
 {
     var result = await client.Accounts.List(new AccountListParams());
 }
-catch (StraddleApiException exception)
+catch (StraddleApiApiException exception)
 {
     Console.WriteLine(exception.StatusCode);
     Console.WriteLine(exception.ResponseBody);

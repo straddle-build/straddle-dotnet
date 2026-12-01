@@ -156,6 +156,9 @@ public record class ChargeCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -174,6 +177,9 @@ public record class ChargeCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -192,6 +198,9 @@ public record class ChargeCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -210,6 +219,9 @@ public record class ChargeCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get

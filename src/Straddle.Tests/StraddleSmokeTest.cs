@@ -7,6 +7,6 @@ public sealed class StraddleSmokeTest
     [Fact]
     public void ConstructsClient()
     {
-        Assert.NotNull(new StraddleClient());
+        Assert.NotNull(new StraddleApiClient());
     }
 }

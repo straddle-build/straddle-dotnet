@@ -29,7 +29,9 @@ public interface IPaymentService
     IPaymentService WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     /// <summary>
-    /// Returns a paged list of charges and payouts that match the filters.
+    /// Returns a paginated list of charges and payouts matching the specified filters.
+    /// Supports filtering by payment type, status, customer, paykey, amount range, and
+    /// dates.
     /// </summary>
     Task<PaymentSummaryList> List(
         PaymentListParams? parameters = null,

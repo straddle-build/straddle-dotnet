@@ -171,6 +171,9 @@ public record class CapabilityRequestListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -189,6 +192,9 @@ public record class CapabilityRequestListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -287,11 +293,36 @@ public record class CapabilityRequestListParams : ParamsBase
     {
         return new System::UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v1/accounts/{0}/capability_requests", this.AccountID)
+                + string.Format(
+                    "/v1/accounts/{0}/capability_requests",
+                    PathSegment(this.AccountID, nameof(AccountID))
+                )
         )
         {
             Query = this.QueryString(options),
         }.Uri;
+
+        static string PathSegment(object? value, string name)
+        {
+            var element = global::System.Text.Json.JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+            var raw = element.ValueKind switch
+            {
+                global::System.Text.Json.JsonValueKind.String => element.GetString(),
+                global::System.Text.Json.JsonValueKind.Null => null,
+                _ => element.GetRawText(),
+            };
+            if (raw is null or "" or "." or "..")
+            {
+                throw new global::System.ArgumentException(
+                    $"Path parameter '{name}' must not be null, empty, '.' or '..'.",
+                    name
+                );
+            }
+            return global::System.Uri.EscapeDataString(raw);
+        }
     }
 
     internal override void AddHeadersToRequest(HttpRequestMessage request, ClientOptions options)
@@ -346,7 +377,7 @@ sealed class CategoryConverter : JsonConverter<Category>
                 Category.PaymentType => "payment_type",
                 Category.CustomerType => "customer_type",
                 Category.ConsentType => "consent_type",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -393,7 +424,7 @@ sealed class SortOrderConverter : JsonConverter<SortOrder>
             {
                 SortOrder.Asc => "asc",
                 SortOrder.Desc => "desc",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -442,7 +473,7 @@ sealed class StatusConverter : JsonConverter<Status>
                 Status.Inactive => "inactive",
                 Status.InReview => "in_review",
                 Status.Rejected => "rejected",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -502,7 +533,7 @@ sealed class TypeConverter : JsonConverter<global::Straddle.Models.CapabilityReq
                 global::Straddle.Models.CapabilityRequests.Type.SignedAgreement =>
                     "signed_agreement",
                 global::Straddle.Models.CapabilityRequests.Type.Internet => "internet",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

@@ -145,7 +145,7 @@ sealed class AccountResponseResponseTypeConverter : JsonConverter<AccountRespons
                 AccountResponseResponseType.Array => "array",
                 AccountResponseResponseType.Error => "error",
                 AccountResponseResponseType.None => "none",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

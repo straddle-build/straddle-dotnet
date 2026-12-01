@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,7 +9,7 @@ using Straddle.Services;
 namespace Straddle;
 
 /// <summary>
-/// A client for interacting with the Straddle REST API.
+/// A client for interacting with the Straddle Api.
 ///
 /// <para>This client performs best when you create a single instance and reuse it
 /// for all interactions with the REST API. This is because each client holds its
@@ -19,10 +20,13 @@ namespace Straddle;
 /// breaking changes in non-major versions. We may add new methods in the future that
 /// cause existing derived classes to break.</para>
 /// </summary>
-public interface IStraddleClient : IDisposable
+public interface IStraddleApiClient : IDisposable
 {
     /// <inheritdoc cref="ClientOptions.HttpClient" />
     HttpClient HttpClient { get; init; }
+
+    /// <inheritdoc cref="ClientOptions.Handlers" />
+    IReadOnlyList<DelegatingHandler> Handlers { get; init; }
 
     /// <inheritdoc cref="ClientOptions.BaseUrl" />
     string BaseUrl { get; init; }
@@ -45,14 +49,14 @@ public interface IStraddleClient : IDisposable
     /// Returns a view of this service that provides access to raw HTTP responses
     /// for each method.
     /// </summary>
-    IStraddleClientWithRawResponse WithRawResponse { get; }
+    IStraddleApiClientWithRawResponse WithRawResponse { get; }
 
     /// <summary>
     /// Returns a view of this service with the given option modifications applied.
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IStraddleClient WithOptions(Func<ClientOptions, ClientOptions> modifier);
+    IStraddleApiClient WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     IAccountService Accounts { get; }
 
@@ -84,12 +88,15 @@ public interface IStraddleClient : IDisposable
 }
 
 /// <summary>
-/// A view of <see cref="IStraddleClient"/> that provides access to raw HTTP responses for each method.
+/// A view of <see cref="IStraddleApiClient"/> that provides access to raw HTTP responses for each method.
 /// </summary>
-public interface IStraddleClientWithRawResponse : IDisposable
+public interface IStraddleApiClientWithRawResponse : IDisposable
 {
     /// <inheritdoc cref="ClientOptions.HttpClient" />
     HttpClient HttpClient { get; init; }
+
+    /// <inheritdoc cref="ClientOptions.Handlers" />
+    IReadOnlyList<DelegatingHandler> Handlers { get; init; }
 
     /// <inheritdoc cref="ClientOptions.BaseUrl" />
     string BaseUrl { get; init; }
@@ -113,7 +120,7 @@ public interface IStraddleClientWithRawResponse : IDisposable
     ///
     /// <para>The original service is not modified.</para>
     /// </summary>
-    IStraddleClientWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
+    IStraddleApiClientWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
     IAccountServiceWithRawResponse Accounts { get; }
 
@@ -144,7 +151,7 @@ public interface IStraddleClientWithRawResponse : IDisposable
     IWebhookServiceWithRawResponse Webhooks { get; }
 
     /// <summary>
-    /// Sends a request to the Straddle REST API.
+    /// Sends a request to the Straddle Api.
     /// </summary>
     Task<HttpResponse> Execute<T>(
         HttpRequest<T> request,

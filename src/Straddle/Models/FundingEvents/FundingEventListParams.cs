@@ -15,7 +15,9 @@ using Straddle.Models.Charges;
 namespace Straddle.Models.FundingEvents;
 
 /// <summary>
-/// Returns a paginated list of funding events that match the specified filters.
+/// Returns a paginated list of funding event summaries matching the specified
+/// filters. Supports filtering by direction, event type, status, trace ID, and
+/// creation dates.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -283,6 +285,9 @@ public record class FundingEventListParams : ParamsBase
         init { this._rawQueryData.Set("trace_number", value); }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -301,6 +306,9 @@ public record class FundingEventListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -319,6 +327,9 @@ public record class FundingEventListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get
@@ -464,7 +475,7 @@ sealed class SortByConverter : JsonConverter<SortBy>
                 SortBy.TransferDate => "transfer_date",
                 SortBy.ID => "id",
                 SortBy.Amount => "amount",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

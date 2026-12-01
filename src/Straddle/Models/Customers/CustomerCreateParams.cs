@@ -10,7 +10,9 @@ using Straddle.Core;
 namespace Straddle.Models.Customers;
 
 /// <summary>
-/// Creates a customer and starts identity, fraud, and risk assessments.
+/// Creates a customer record and starts identity, fraud, and risk assessments.
+/// Returns the created customer with its status, profile details, compliance profile,
+/// and configuration.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -162,6 +164,9 @@ public record class CustomerCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -180,6 +185,9 @@ public record class CustomerCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -198,6 +206,9 @@ public record class CustomerCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -216,6 +227,9 @@ public record class CustomerCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get

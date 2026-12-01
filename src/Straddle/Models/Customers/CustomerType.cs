@@ -40,7 +40,7 @@ sealed class CustomerTypeConverter : JsonConverter<CustomerType>
             {
                 CustomerType.Individual => "individual",
                 CustomerType.Business => "business",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

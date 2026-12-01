@@ -43,7 +43,7 @@ sealed class PaykeyProcessingModeConverter : JsonConverter<PaykeyProcessingMode>
                 PaykeyProcessingMode.Inline => "inline",
                 PaykeyProcessingMode.Background => "background",
                 PaykeyProcessingMode.Skip => "skip",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
