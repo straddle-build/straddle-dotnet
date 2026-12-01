@@ -417,7 +417,7 @@ sealed class UserCreatedV1WebhookEventDataLevelConverter
                 UserCreatedV1WebhookEventDataLevel.Straddle => "straddle",
                 UserCreatedV1WebhookEventDataLevel.Platform => "platform",
                 UserCreatedV1WebhookEventDataLevel.Organization => "organization",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -615,7 +615,7 @@ sealed class UserCreatedV1WebhookEventDataMembershipLevelConverter
                 UserCreatedV1WebhookEventDataMembershipLevel.Organization => "organization",
                 UserCreatedV1WebhookEventDataMembershipLevel.Platform => "platform",
                 UserCreatedV1WebhookEventDataMembershipLevel.Straddle => "straddle",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -666,7 +666,7 @@ sealed class UserCreatedV1WebhookEventDataMembershipRoleConverter
                 UserCreatedV1WebhookEventDataMembershipRole.Member => "member",
                 UserCreatedV1WebhookEventDataMembershipRole.Developer => "developer",
                 UserCreatedV1WebhookEventDataMembershipRole.Admin => "admin",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -717,7 +717,7 @@ sealed class UserCreatedV1WebhookEventDataRoleConverter
                 UserCreatedV1WebhookEventDataRole.Member => "member",
                 UserCreatedV1WebhookEventDataRole.Developer => "developer",
                 UserCreatedV1WebhookEventDataRole.Admin => "admin",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -771,7 +771,7 @@ sealed class UserCreatedV1WebhookEventDataStatusConverter
                 UserCreatedV1WebhookEventDataStatus.Active => "active",
                 UserCreatedV1WebhookEventDataStatus.Onboarding => "onboarding",
                 UserCreatedV1WebhookEventDataStatus.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

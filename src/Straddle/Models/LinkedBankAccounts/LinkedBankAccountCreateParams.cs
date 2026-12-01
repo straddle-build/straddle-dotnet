@@ -121,6 +121,9 @@ public record class LinkedBankAccountCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -139,6 +142,9 @@ public record class LinkedBankAccountCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -157,6 +163,9 @@ public record class LinkedBankAccountCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -407,7 +416,7 @@ sealed class PurposeConverter : JsonConverter<Purpose>
                 Purpose.Charges => "charges",
                 Purpose.Payouts => "payouts",
                 Purpose.Billing => "billing",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

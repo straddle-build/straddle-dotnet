@@ -165,7 +165,7 @@ sealed class ReasonConverter : JsonConverter<Reason>
                 Reason.FailedVerification => "failed_verification",
                 Reason.Disabled => "disabled",
                 Reason.New => "new",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -205,7 +205,7 @@ sealed class SourceConverter : JsonConverter<Source>
             value switch
             {
                 Source.Watchtower => "watchtower",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

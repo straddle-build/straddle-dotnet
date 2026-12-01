@@ -157,6 +157,9 @@ public record class CapabilityRequestCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -175,6 +178,9 @@ public record class CapabilityRequestCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated key for an idempotent request.
+    /// </summary>
     public string? IdempotencyKey
     {
         get
@@ -193,6 +199,9 @@ public record class CapabilityRequestCreateParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -303,11 +312,36 @@ public record class CapabilityRequestCreateParams : ParamsBase
     {
         return new UriBuilder(
             options.BaseUrl.ToString().TrimEnd('/')
-                + string.Format("/v1/accounts/{0}/capability_requests", this.AccountID)
+                + string.Format(
+                    "/v1/accounts/{0}/capability_requests",
+                    PathSegment(this.AccountID, nameof(AccountID))
+                )
         )
         {
             Query = this.QueryString(options),
         }.Uri;
+
+        static string PathSegment(object? value, string name)
+        {
+            var element = global::System.Text.Json.JsonSerializer.SerializeToElement(
+                value,
+                ModelBase.SerializerOptions
+            );
+            var raw = element.ValueKind switch
+            {
+                global::System.Text.Json.JsonValueKind.String => element.GetString(),
+                global::System.Text.Json.JsonValueKind.Null => null,
+                _ => element.GetRawText(),
+            };
+            if (raw is null or "" or "." or "..")
+            {
+                throw new global::System.ArgumentException(
+                    $"Path parameter '{name}' must not be null, empty, '.' or '..'.",
+                    name
+                );
+            }
+            return global::System.Uri.EscapeDataString(raw);
+        }
     }
 
     internal override HttpContent? BodyContent()
@@ -415,12 +449,12 @@ public sealed record class CapabilityRequestCreateParamsCharges : JsonModel
     /// <summary>
     /// Daily charge amount limit in cents.
     /// </summary>
-    public required double DailyAmount
+    public required long DailyAmount
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<double>("daily_amount");
+            return this._rawData.GetNotNullStruct<long>("daily_amount");
         }
         init { this._rawData.Set("daily_amount", value); }
     }
@@ -441,12 +475,12 @@ public sealed record class CapabilityRequestCreateParamsCharges : JsonModel
     /// <summary>
     /// Maximum amount in cents for one charge.
     /// </summary>
-    public required double MaxAmount
+    public required long MaxAmount
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<double>("max_amount");
+            return this._rawData.GetNotNullStruct<long>("max_amount");
         }
         init { this._rawData.Set("max_amount", value); }
     }
@@ -454,12 +488,12 @@ public sealed record class CapabilityRequestCreateParamsCharges : JsonModel
     /// <summary>
     /// Monthly charge amount limit in cents.
     /// </summary>
-    public required double MonthlyAmount
+    public required long MonthlyAmount
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<double>("monthly_amount");
+            return this._rawData.GetNotNullStruct<long>("monthly_amount");
         }
         init { this._rawData.Set("monthly_amount", value); }
     }
@@ -676,12 +710,12 @@ public sealed record class CapabilityRequestCreateParamsPayouts : JsonModel
     /// <summary>
     /// Daily payout amount limit in cents.
     /// </summary>
-    public required double DailyAmount
+    public required long DailyAmount
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<double>("daily_amount");
+            return this._rawData.GetNotNullStruct<long>("daily_amount");
         }
         init { this._rawData.Set("daily_amount", value); }
     }
@@ -702,12 +736,12 @@ public sealed record class CapabilityRequestCreateParamsPayouts : JsonModel
     /// <summary>
     /// Maximum amount in cents for one payout.
     /// </summary>
-    public required double MaxAmount
+    public required long MaxAmount
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<double>("max_amount");
+            return this._rawData.GetNotNullStruct<long>("max_amount");
         }
         init { this._rawData.Set("max_amount", value); }
     }
@@ -715,12 +749,12 @@ public sealed record class CapabilityRequestCreateParamsPayouts : JsonModel
     /// <summary>
     /// Monthly payout amount limit in cents.
     /// </summary>
-    public required double MonthlyAmount
+    public required long MonthlyAmount
     {
         get
         {
             this._rawData.Freeze();
-            return this._rawData.GetNotNullStruct<double>("monthly_amount");
+            return this._rawData.GetNotNullStruct<long>("monthly_amount");
         }
         init { this._rawData.Set("monthly_amount", value); }
     }

@@ -18,7 +18,7 @@ public sealed class BridgeService : IBridgeService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IBridgeService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -26,7 +26,7 @@ public sealed class BridgeService : IBridgeService
         return new BridgeService(this._client.WithOptions(modifier));
     }
 
-    public BridgeService(IStraddleClient client)
+    public BridgeService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -85,7 +85,7 @@ public sealed class BridgeService : IBridgeService
 /// <inheritdoc/>
 public sealed class BridgeServiceWithRawResponse : IBridgeServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IBridgeServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -93,7 +93,7 @@ public sealed class BridgeServiceWithRawResponse : IBridgeServiceWithRawResponse
         return new BridgeServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public BridgeServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public BridgeServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }

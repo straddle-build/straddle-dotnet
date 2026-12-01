@@ -65,7 +65,7 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Payments::SortBy>(),
             new ApiEnumConverter<string, Accounts::AccountAccessLevel>(),
             new ApiEnumConverter<string, Accounts::AccountStatus>(),
-            new ApiEnumConverter<string, Accounts::AccountType2>(),
+            new ApiEnumConverter<string, Accounts::TypeModel>(),
             new ApiEnumConverter<string, Accounts::CapabilityStatus>(),
             new ApiEnumConverter<string, Accounts::FundingTime>(),
             new ApiEnumConverter<string, AccountSettings::Internet>(),
@@ -217,7 +217,7 @@ public abstract record class ModelBase
     ///
     /// <para>This is useful for instances constructed from raw JSON data (e.g. deserialized from an API response).</para>
     ///
-    /// <exception cref="StraddleInvalidDataException">
+    /// <exception cref="StraddleApiInvalidDataException">
     /// Thrown when the instance does not pass validation.
     /// </exception>
     /// </summary>

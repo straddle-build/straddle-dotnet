@@ -2,56 +2,56 @@ using System.Net;
 
 namespace Straddle.Exceptions;
 
-public class StraddleExceptionFactory
+public class StraddleApiExceptionFactory
 {
-    public static StraddleApiException CreateApiException(
+    public static StraddleApiApiException CreateApiException(
         HttpStatusCode statusCode,
         string responseBody
     )
     {
         return (int)statusCode switch
         {
-            400 => new StraddleBadRequestException()
+            400 => new StraddleApiBadRequestException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
             },
-            401 => new StraddleUnauthorizedException()
+            401 => new StraddleApiUnauthorizedException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
             },
-            403 => new StraddleForbiddenException()
+            403 => new StraddleApiForbiddenException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
             },
-            404 => new StraddleNotFoundException()
+            404 => new StraddleApiNotFoundException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
             },
-            422 => new StraddleUnprocessableEntityException()
+            422 => new StraddleApiUnprocessableEntityException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
             },
-            429 => new StraddleRateLimitException()
+            429 => new StraddleApiRateLimitException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
             },
-            >= 400 and <= 499 => new Straddle4xxException()
+            >= 400 and <= 499 => new StraddleApi4xxException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
             },
-            >= 500 and <= 599 => new Straddle5xxException()
+            >= 500 and <= 599 => new StraddleApi5xxException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,
             },
-            _ => new StraddleUnexpectedStatusCodeException()
+            _ => new StraddleApiUnexpectedStatusCodeException()
             {
                 StatusCode = statusCode,
                 ResponseBody = responseBody,

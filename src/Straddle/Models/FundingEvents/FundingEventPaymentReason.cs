@@ -49,7 +49,7 @@ sealed class FundingEventPaymentReasonConverter : JsonConverter<FundingEventPaym
                 FundingEventPaymentReason.Debit => "debit",
                 FundingEventPaymentReason.Reversal => "reversal",
                 FundingEventPaymentReason.Failed => "failed",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

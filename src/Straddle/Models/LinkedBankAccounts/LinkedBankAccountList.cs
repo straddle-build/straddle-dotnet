@@ -165,7 +165,7 @@ sealed class ResponseTypeConverter
                 global::Straddle.Models.LinkedBankAccounts.ResponseType.Array => "array",
                 global::Straddle.Models.LinkedBankAccounts.ResponseType.Error => "error",
                 global::Straddle.Models.LinkedBankAccounts.ResponseType.None => "none",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

@@ -3,7 +3,7 @@ using System.Net.Http;
 
 namespace Straddle.Exceptions;
 
-public class StraddleIOException : StraddleException
+public class StraddleApiIOException : StraddleApiException
 {
     public new HttpRequestException InnerException
     {
@@ -17,6 +17,6 @@ public class StraddleIOException : StraddleException
         }
     }
 
-    public StraddleIOException(string message, HttpRequestException? innerException = null)
+    public StraddleApiIOException(string message, HttpRequestException? innerException = null)
         : base(message, innerException) { }
 }

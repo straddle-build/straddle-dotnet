@@ -46,7 +46,9 @@ public interface IFundingEventService
     );
 
     /// <summary>
-    /// Returns a paginated list of funding events that match the specified filters.
+    /// Returns a paginated list of funding event summaries matching the specified
+    /// filters. Supports filtering by direction, event type, status, trace ID, and
+    /// creation dates.
     /// </summary>
     Task<FundingEventSummaryList> List(
         FundingEventListParams? parameters = null,
@@ -54,7 +56,8 @@ public interface IFundingEventService
     );
 
     /// <summary>
-    /// Returns a paginated list of payments included in the funding event.
+    /// Returns a paginated list of payments included in the specified funding event `id`.
+    /// Includes each payment's type, status, amounts, and trace IDs.
     /// </summary>
     Task<FundingEventPaymentList> ListPayments(
         FundingEventListPaymentsParams parameters,

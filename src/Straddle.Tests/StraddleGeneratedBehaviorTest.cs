@@ -9,12 +9,12 @@ public sealed class StraddleGeneratedBehaviorTest
     [Fact]
     public void ExceptionFactoryClassifiesStatusCodes()
     {
-        var exception = StraddleExceptionFactory.CreateApiException(
+        var exception = StraddleApiExceptionFactory.CreateApiException(
             HttpStatusCode.BadRequest,
             "{\"message\":\"bad request\"}"
         );
 
-        Assert.IsType<StraddleBadRequestException>(exception);
+        Assert.IsType<StraddleApiBadRequestException>(exception);
         Assert.Equal(HttpStatusCode.BadRequest, exception.StatusCode);
         Assert.Contains("bad request", exception.Message);
     }

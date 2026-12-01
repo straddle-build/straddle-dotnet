@@ -39,7 +39,9 @@ public interface IRepresentativeService
     );
 
     /// <summary>
-    /// Returns the representative with the specified ID.
+    /// Returns the representative with the specified `representative_id`. Includes
+    /// personal details, verification status, and ownership or control relationship
+    /// flags.
     /// </summary>
     Task<RepresentativeResponse> Retrieve(
         RepresentativeRetrieveParams parameters,

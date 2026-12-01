@@ -46,7 +46,7 @@ sealed class SimulatedPaykeyOutcomeConverter : JsonConverter<SimulatedPaykeyOutc
                 SimulatedPaykeyOutcome.Active => "active",
                 SimulatedPaykeyOutcome.Rejected => "rejected",
                 SimulatedPaykeyOutcome.Review => "review",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

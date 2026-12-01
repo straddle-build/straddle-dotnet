@@ -58,7 +58,8 @@ public interface IPaykeyService
     );
 
     /// <summary>
-    /// Cancels a paykey so it cannot be used for new payments.
+    /// Cancels a paykey by `id` so it cannot be used for new payments. Accepts an
+    /// optional cancellation `reason` and returns the updated paykey.
     /// </summary>
     Task<PaykeyResponse> Cancel(
         PaykeyCancelParams parameters,

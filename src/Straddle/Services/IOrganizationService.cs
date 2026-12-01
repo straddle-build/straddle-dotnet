@@ -38,7 +38,8 @@ public interface IOrganizationService
     );
 
     /// <summary>
-    /// Returns the organization with the specified ID.
+    /// Returns the organization with the specified `organization_id`. Includes the
+    /// organization's name, `external_id`, metadata, and timestamps.
     /// </summary>
     Task<OrganizationResponse> Retrieve(
         OrganizationRetrieveParams parameters,

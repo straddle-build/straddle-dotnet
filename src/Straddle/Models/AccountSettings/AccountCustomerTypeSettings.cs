@@ -123,7 +123,7 @@ sealed class BusinessesConverter : JsonConverter<Businesses>
             {
                 Businesses.Active => "active",
                 Businesses.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -170,7 +170,7 @@ sealed class IndividualsConverter : JsonConverter<Individuals>
             {
                 Individuals.Active => "active",
                 Individuals.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

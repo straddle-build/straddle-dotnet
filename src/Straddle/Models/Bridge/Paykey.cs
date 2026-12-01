@@ -61,7 +61,8 @@ public sealed record class Paykey : JsonModel
     }
 
     /// <summary>
-    /// Masked paykey value.
+    /// Paykey value. Paykey create responses return the full value for creating
+    /// payments. Store it securely. Other responses return it masked.
     /// </summary>
     public required string PaykeyValue
     {

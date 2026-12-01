@@ -151,7 +151,7 @@ sealed class LinkedBankAccountResponseResponseTypeConverter
                 LinkedBankAccountResponseResponseType.Array => "array",
                 LinkedBankAccountResponseResponseType.Error => "error",
                 LinkedBankAccountResponseResponseType.None => "none",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

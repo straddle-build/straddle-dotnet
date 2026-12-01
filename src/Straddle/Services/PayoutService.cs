@@ -20,7 +20,7 @@ public sealed class PayoutService : IPayoutService
         get { return _withRawResponse.Value; }
     }
 
-    readonly IStraddleClient _client;
+    readonly IStraddleApiClient _client;
 
     /// <inheritdoc/>
     public IPayoutService WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -28,7 +28,7 @@ public sealed class PayoutService : IPayoutService
         return new PayoutService(this._client.WithOptions(modifier));
     }
 
-    public PayoutService(IStraddleClient client)
+    public PayoutService(IStraddleApiClient client)
     {
         _client = client;
 
@@ -239,7 +239,7 @@ public sealed class PayoutService : IPayoutService
 /// <inheritdoc/>
 public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
 {
-    readonly IStraddleClientWithRawResponse _client;
+    readonly IStraddleApiClientWithRawResponse _client;
 
     /// <inheritdoc/>
     public IPayoutServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier)
@@ -247,7 +247,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
         return new PayoutServiceWithRawResponse(this._client.WithOptions(modifier));
     }
 
-    public PayoutServiceWithRawResponse(IStraddleClientWithRawResponse client)
+    public PayoutServiceWithRawResponse(IStraddleApiClientWithRawResponse client)
     {
         _client = client;
     }
@@ -288,7 +288,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PayoutRetrieveParams> request = new()
@@ -333,7 +333,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PayoutUpdateParams> request = new()
@@ -376,7 +376,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PayoutCancelParams> request = new()
@@ -421,7 +421,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PayoutHoldParams> request = new()
@@ -466,7 +466,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PayoutListUnmaskedParams> request = new()
@@ -511,7 +511,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PayoutReleaseParams> request = new()
@@ -556,7 +556,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PayoutResubmitParams> request = new()
@@ -601,7 +601,7 @@ public sealed class PayoutServiceWithRawResponse : IPayoutServiceWithRawResponse
     {
         if (parameters.ID == null)
         {
-            throw new StraddleInvalidDataException("'parameters.ID' cannot be null");
+            throw new StraddleApiInvalidDataException("'parameters.ID' cannot be null");
         }
 
         HttpRequest<PayoutUploadAuthorizationProofParams> request = new()

@@ -119,7 +119,7 @@ sealed class InternetConverter : JsonConverter<Internet>
             {
                 Internet.Active => "active",
                 Internet.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -166,7 +166,7 @@ sealed class SignedAgreementConverter : JsonConverter<SignedAgreement>
             {
                 SignedAgreement.Active => "active",
                 SignedAgreement.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

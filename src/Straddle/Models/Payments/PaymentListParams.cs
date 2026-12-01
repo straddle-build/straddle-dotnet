@@ -15,7 +15,9 @@ using Straddle.Models.Charges;
 namespace Straddle.Models.Payments;
 
 /// <summary>
-/// Returns a paged list of charges and payouts that match the filters.
+/// Returns a paginated list of charges and payouts matching the specified filters.
+/// Supports filtering by payment type, status, customer, paykey, amount range, and
+/// dates.
 ///
 /// <para>NOTE: Do not inherit from this type outside the SDK unless you're okay with
 /// breaking changes in non-major versions. We may add new methods in the future that
@@ -742,6 +744,9 @@ public record class PaymentListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing a series of related requests.
+    /// </summary>
     public string? CorrelationID
     {
         get
@@ -760,6 +765,9 @@ public record class PaymentListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// Optional client-generated identifier for tracing one request.
+    /// </summary>
     public string? RequestID
     {
         get
@@ -778,6 +786,9 @@ public record class PaymentListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// For platform requests, the embedded account UUID that sets the request scope.
+    /// </summary>
     public string? StraddleAccountID
     {
         get
@@ -936,7 +947,7 @@ sealed class DefaultSortConverter : JsonConverter<DefaultSort>
                 DefaultSort.ID => "id",
                 DefaultSort.Amount => "amount",
                 DefaultSort.UpdatedAt => "updated_at",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },
@@ -991,7 +1002,7 @@ sealed class SortByConverter : JsonConverter<SortBy>
                 SortBy.ID => "id",
                 SortBy.Amount => "amount",
                 SortBy.UpdatedAt => "updated_at",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

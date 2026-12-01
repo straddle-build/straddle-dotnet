@@ -43,7 +43,7 @@ sealed class PaykeyVerificationResultConverter : JsonConverter<PaykeyVerificatio
                 PaykeyVerificationResult.Accept => "accept",
                 PaykeyVerificationResult.Reject => "reject",
                 PaykeyVerificationResult.Review => "review",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

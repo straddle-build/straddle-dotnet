@@ -115,7 +115,7 @@ sealed class CapabilityStatusConverter : JsonConverter<CapabilityStatus>
             {
                 CapabilityStatus.Active => "active",
                 CapabilityStatus.Inactive => "inactive",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

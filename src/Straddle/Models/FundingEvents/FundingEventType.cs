@@ -52,7 +52,7 @@ sealed class FundingEventTypeConverter : JsonConverter<FundingEventType>
                 FundingEventType.ChargeReversal => "charge_reversal",
                 FundingEventType.PayoutReturn => "payout_return",
                 FundingEventType.PayoutWithdrawal => "payout_withdrawal",
-                _ => throw new StraddleInvalidDataException(
+                _ => throw new StraddleApiInvalidDataException(
                     string.Format("Invalid value '{0}' in {1}", value, nameof(value))
                 ),
             },

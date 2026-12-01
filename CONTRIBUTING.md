@@ -11,10 +11,13 @@ This will install required dependencies and build the SDK.
 
 ## Modifying/Adding code
 
-Most of this SDK is generated. Edits to generated files are overwritten the next time the SDK is
-regenerated, so changes belong either in the OpenAPI document and SDK config the generator reads, or
-in hand-written files the generator does not emit — regeneration only rewrites the files it emits,
-and never deletes the rest. The generator will never modify the contents of the `examples/` directory.
+Most of this SDK is generated. Commit your customizations on the `scalar-next` branch, directly
+or through pull requests: the Scalar platform merges each regeneration into that branch, so
+changes committed there are kept rather than overwritten, and a regeneration that conflicts with
+them arrives as a pull request from `scalar-merge-conflict` for you to resolve. Never commit to
+`scalar-generated`, which holds the pristine generator output. `VERSIONING.md` describes the
+whole branch and release flow. The generator will never modify the contents of the `examples/`
+directory.
 
 ## Using the repository from source
 
@@ -35,4 +38,12 @@ $ dotnet csharpier format .
 
 ```sh
 $ dotnet test
+```
+
+The smoke tests (`src/Straddle.Tests/Services/` and the client-level class beside them) call
+every operation once. They skip unless `TEST_API_BASE_URL` names a server, so a plain `dotnet test`
+never calls the real API. To run them against a mock or staging server:
+
+```sh
+$ TEST_API_BASE_URL=http://localhost:4010 dotnet test --filter Category=ScalarSmoke
 ```
