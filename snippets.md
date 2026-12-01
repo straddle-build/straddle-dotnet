@@ -2,10 +2,9 @@
 
 ```csharp
 using Straddle;
-using Straddle.Models.Accounts;
 
 // Configured using the BEARER environment variable
 var client = new StraddleApiClient();
 
-var result = await client.Accounts.List(new AccountListParams());
+var page = await client.Customers.List(new global::Straddle.Models.Customers.CustomerListParams { PageNumber = 1, PageSize = 10 });
 ```

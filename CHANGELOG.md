@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.1](https://github.com/straddle-build/straddle-dotnet/compare/v1.1.0...v1.1.1) (2026-12-01)
+
+
+### Chores
+
+* **api:** update generated SDK content ([31198ad](https://github.com/straddle-build/straddle-dotnet/commit/31198ad1736da090199ed2b6732f96f99d54f9ab))
+
+
+### Documentation
+
+* hand README.md ownership to Scalar readme.sections config ([9d5370b](https://github.com/straddle-build/straddle-dotnet/commit/9d5370b4cf22a0fbd751a2b9ce98006a48490078))
+
 ## [1.1.0](https://github.com/straddle-build/straddle-dotnet/compare/v1.0.4...v1.1.0) (2026-12-01)
 
 

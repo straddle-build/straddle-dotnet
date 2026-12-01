@@ -30,12 +30,11 @@ Provide credentials using the options below. Environment variables are read auto
 
 ```csharp
 using Straddle;
-using Straddle.Models.Accounts;
 
 // Configured using the BEARER environment variable
 var client = new StraddleApiClient();
 
-var result = await client.Accounts.List(new AccountListParams());
+var page = await client.Customers.List(new global::Straddle.Models.Customers.CustomerListParams { PageNumber = 1, PageSize = 10 });
 ```
 
 Method names, parameter shapes, and response types are generated from the API description — do not guess them. Look up the exact call signature in [api.md](./api.md) before writing a call.
@@ -64,11 +63,10 @@ Every 4xx subclass additionally inherits from `StraddleApi4xxException`. Outside
 ```csharp
 using System;
 using Straddle.Exceptions;
-using Straddle.Models.Accounts;
 
 try
 {
-    var result = await client.Accounts.List(new AccountListParams());
+    var page = await client.Customers.List(new global::Straddle.Models.Customers.CustomerListParams { PageNumber = 1, PageSize = 10 });
 }
 catch (StraddleApiApiException exception)
 {
