@@ -3,7 +3,7 @@
     <!-- Metadata -->
     <AssemblyTitle>Straddle Api C#</AssemblyTitle>
     <AssemblyName>Straddle</AssemblyName>
-    <VersionPrefix>0.1.0</VersionPrefix> <!-- x-release-please-version -->
+    <VersionPrefix>1.1.0</VersionPrefix> <!-- x-release-please-version -->
     <Description>The official .NET library for the Straddle Api.</Description>
     <OutputType>Library</OutputType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
